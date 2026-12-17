@@ -679,10 +679,25 @@ async function openEpisode(id){
    ===================================================================== */
 const SRC = {
   async imdb(q, kind){
-    const d = await getJSON(`https://v3.sg.media-imdb.com/suggestion/x/${encodeURIComponent(q.trim().toLowerCase())}.json`, 24);
+    const key = q.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '').slice(0, 40);
+    if (!key) return [];
+    const cacheKey = 'imdbsug:' + key;
+    let d = MEM.get(cacheKey);
+    if (!d){
+      d = await new Promise((res, rej) => {
+        const cb = 'imdb$' + key, sc = document.createElement('script');
+        const done = () => { sc.remove(); try{ delete window[cb]; }catch{} clearTimeout(t); };
+        const t = setTimeout(() => { done(); rej(new Error('time-out')); }, 9000);
+        window[cb] = data => { done(); res(data); };
+        sc.onerror = () => { done(); rej(new Error('niet bereikbaar')); };
+        sc.src = `https://sg.media-imdb.com/suggests/${key[0]}/${key}.json`;
+        document.head.appendChild(sc);
+      });
+      MEM.set(cacheKey, d);
+    }
     const ok = kind === 'film' ? ['movie','tvMovie','video'] : ['tvSeries','tvMiniSeries'];
     return (d.d||[]).filter(r => ok.includes(r.qid)).map(r => ({kind, title:r.l, year:String(r.y||''), sub:r.s||'',
-      poster:r.i?.imageUrl ? r.i.imageUrl.replace(/\._V1_.*\.jpg$/, '._V1_UX400_.jpg') : '', overview:'', source:'IMDb',
+      poster:r.i && r.i[0] ? r.i[0].replace(/\._V1_.*\.jpg$/, '._V1_UX400_.jpg') : '', overview:'', source:'IMDb',
       url:`https://www.imdb.com/title/${r.id}/`, imdbID:r.id})); },
   async tvmaze(q){ const d = await getJSON(`${TVM}/search/shows?q=${encodeURIComponent(q)}`, 24);
     return d.map(({show:s}) => ({kind:'serie', title:s.name, year:(s.premiered||'').slice(0,4), poster:s.image?.medium||'', overview:strip(s.summary),
