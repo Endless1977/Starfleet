@@ -132,6 +132,9 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 10px var(--acc)}
 .card .src{font-size:10px;font-family:Antonio;letter-spacing:.1em;color:#000;background:var(--acc);border-radius:6px;padding:1px 6px}
 .card .add{border:0;border-radius:10px;font-size:12px;padding:3px 9px;font-family:Antonio;background:var(--green);color:#000}
 .card .add.in{background:#555;color:#ddd}
+.results>.muted,.results>.loading{grid-column:1/-1}
+.card .po .ttl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-family:Antonio;font-size:18px;color:var(--acc);opacity:.6}
+.card .po{position:relative}
 .srcgroup h4{color:var(--lilac);margin:14px 0 6px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--acc);color:#000;font-family:Antonio;letter-spacing:.08em;padding:8px 18px;border-radius:16px;z-index:9;box-shadow:0 0 22px var(--acc);opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
@@ -346,12 +349,13 @@ function ratingChips(o, title, imdbId, kind){
 const BG = {slides:[], i:0, layer:0, timer:null};
 function setBackground(slides){
   BG.slides = slides.length ? slides : [];
-  BG.i = 0; clearInterval(BG.timer);
+  BG.i = 0; clearInterval(BG.timer); BG.tok = Symbol();
   if (!BG.slides.length){ $('#bgA').classList.remove('on'); $('#bgB').classList.remove('on'); return; }
   showSlide();
   if (BG.slides.length > 1) BG.timer = setInterval(showSlide, (SET.slide || 9) * 1000);
 }
 function showSlide(){
+  const tok = BG.tok;
   const s = BG.slides[BG.i++ % BG.slides.length];
   const next = BG.layer ? $('#bgA') : $('#bgB'), cur = BG.layer ? $('#bgB') : $('#bgA');
   BG.layer ^= 1;
@@ -363,7 +367,7 @@ function showSlide(){
     next.style.backgroundImage = `url("${s.url}")`;
   }
   const pre = new Image(); pre.src = s.url || s.urls[0];
-  pre.onload = pre.onerror = () => { next.classList.add('on'); cur.classList.remove('on'); };
+  pre.onload = pre.onerror = () => { if (tok !== BG.tok) return; next.classList.add('on'); cur.classList.remove('on'); };
 }
 function buildSlides(images, seasons){
   const pick = (im) => im.resolutions?.original?.url || im.resolutions?.medium?.url;
@@ -507,6 +511,9 @@ function renderShow(filter = ''){
     groups.get(s).push(e);
   }
   const order = [...groups.keys()].sort((a,b) => (a||999) - (b||999));
+  const selEp = STATE.ep && eps.find(x => x.id === STATE.ep);
+  const firstOpen = eps.find(e => e.number != null && !SEEN[e.id]);
+  const openSeason = selEp ? (selEp.number == null ? 0 : selEp.season) : (firstOpen ? firstOpen.season : (order[0] ?? 1));
   const regular = eps.filter(e => e.number != null).length;
   const seenCnt = eps.filter(e => SEEN[e.id]).length;
   const seasonsCnt = new Set(eps.filter(e=>e.number!=null).map(e=>e.season)).size;
@@ -547,7 +554,8 @@ function renderShow(filter = ''){
         const seen = list.filter(e => SEEN[e.id]).length;
         const sea = show._embedded.seasons.find(x => x.number === s);
         const yr = sea?.premiereDate ? sea.premiereDate.slice(0,4) : '';
-        return `<div class="season" data-s="${s}">
+        const closed = !f && order.length > 2 && s !== openSeason;
+        return `<div class="season ${closed?'closed':''}" data-s="${s}">
           <h3><span>${seasonLabel(s)}</span><small style="font-size:13px;opacity:.7">${yr}</small><span class="cnt">${seen}/${list.length}</span><span class="bar"><i style="width:${list.length?seen/list.length*100:0}%"></i></span></h3>
           <div class="eps">${list.map(e => `
             <div class="ep ${SEEN[e.id]?'seen':''} ${STATE.ep===e.id?'sel':''}" data-id="${e.id}">
@@ -675,7 +683,7 @@ const SRC = {
       source:'TVmaze', url:s.url, tvmazeId:s.id, imdbID:s.externals?.imdb||null})); },
   async itunes(q, kind){
     const ent = kind === 'film' ? 'movie' : 'tvSeason';
-    const d = await getJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=${kind==='film'?'movie':'tvShow'}&entity=${ent}&limit=15&country=NL`, 24);
+    const d = await getJSON(`https://itunes.apple.com/search?term=${encodeURIComponent(q)}&media=${kind==='film'?'movie':'tvShow'}&entity=${ent}&limit=15&country=US`, 24);
     const seen = new Set();
     return (d.results||[]).map(r => ({kind, title: kind==='film' ? r.trackName : (r.artistName || r.collectionName),
       sub: kind==='film' ? '' : r.collectionName, year:(r.releaseDate||'').slice(0,4),
@@ -683,10 +691,13 @@ const SRC = {
       url:r.trackViewUrl||r.collectionViewUrl})).filter(x => { const k = x.title + x.year; if (kind!=='film' && seen.has(x.title)) return false; seen.add(x.title); return !!x.title; }); },
   async wiki(q, kind){
     const term = q + (kind === 'film' ? ' film' : ' television series');
-    const d = await getJSON(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=10&prop=pageimages|extracts|info&inprop=url&exintro=1&explaintext=1&exsentences=3&exlimit=max&piprop=thumbnail&pithumbsize=400&format=json&origin=*`, 24);
-    const pages = Object.values(d.query?.pages || {}).sort((a,b) => a.index - b.index);
+    const d = await getJSON(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=10&prop=pageimages|extracts|info|description&inprop=url&exintro=1&explaintext=1&exsentences=3&exlimit=max&piprop=thumbnail&pithumbsize=400&format=json&origin=*`, 24);
+    let pages = Object.values(d.query?.pages || {}).sort((a,b) => a.index - b.index);
+    const want = kind === 'film' ? /film|movie/i : /series|television|sitcom|anime|show/i;
+    const f = pages.filter(p => want.test(p.description || ''));
+    if (f.length) pages = f;
     return pages.map(p => ({kind, title:p.title.replace(/ \((\d{4} )?(film|TV series|American TV series|British TV series)\)$/,''), year:(p.title.match(/\((\d{4})/)||[])[1] || (p.extract?.match(/\b(19|20)\d{2}\b/)||[''])[0],
-      poster:p.thumbnail?.source||'', overview:p.extract||'', source:'Wikipedia', url:p.fullurl})); },
+      poster:p.thumbnail?.source||'', overview:p.extract||'', source:'Wikipedia', url:p.fullurl, sub:p.description||''})); },
   async omdb(q, kind){
     if (!SET.omdb) return null;
     const d = await omdb({s:q, type: kind==='film' ? 'movie' : 'series'});
@@ -716,7 +727,7 @@ let LAST = [];
 function cardHTML(it, i, mine){
   const has = mine || inDB(it);
   return `<div class="card" data-i="${i}">
-    <div class="po" style="${it.poster?`background-image:url('${esc(it.poster)}')`:''}">${mine ? '' : `<button class="add ${has?'in':''}" data-add="${i}">${has?'✓ in lijst':'+ toevoegen'}</button>`}</div>
+    <div class="po" style="${it.poster?`background-image:url('${esc(it.poster)}')`:''}">${it.poster?'':`<span class="ttl">${esc(it.title)}</span>`}${mine ? '' : `<button class="add ${has?'in':''}" data-add="${i}">${has?'✓ in lijst':'+ toevoegen'}</button>`}</div>
     <div class="bd"><b>${esc(it.title)}</b><span class="muted">${esc(it.year||'')}${it.sub?' · '+esc(it.sub):''}</span><br><span class="src">${esc(it.source)}</span>
     ${mine && it.watched ? ' <span class="src" style="background:var(--green)">GEZIEN</span>' : ''}${mine && it.my ? ` <span class="src" style="background:var(--gold)">★ ${it.my}</span>` : ''}</div></div>`;
 }
@@ -790,6 +801,12 @@ async function showItem(it, mine){
 }
 
 /* ---------- FILMS ---------- */
+function myCollage(list){
+  const urls = list.map(x => x.poster).filter(Boolean), out = [], per = innerWidth < 900 ? 3 : 5;
+  for (let i = 0; i < urls.length && i < 30; i += per) out.push({type:'collage', urls: urls.slice(i, i + per)});
+  return out;
+}
+/* ---------- FILMS (zoeken) ---------- */
 function openFilms(sub, push){
   let q = '';
   if (sub && sub.startsWith('search:')){ q = sub.slice(7); sub = 'search'; }
@@ -797,7 +814,7 @@ function openFilms(sub, push){
   STATE.sub = sub;
   subTabs([{k:'search',label:'🔍 Zoeken in bronnen'},{k:'mine',label:`★ Mijn films (${DB.films.length})`}], sub, k => go('films', k));
   setHash('films/' + sub + (q ? ':' + encodeURIComponent(q) : ''), push);
-  setBackground([]);
+  setBackground(myCollage(DB.films));
   if (sub === 'mine') return renderMine('film');
   renderSearch('film', q);
 }
@@ -854,7 +871,7 @@ function openMySeries(sub, push){
     const it = DB.series.find(s => 'tvm' + s.tvmazeId === sub);
     return loadShow(+sub.slice(3), {fr:null, meta:{t: it?.title}});
   }
-  setBackground([]);
+  setBackground(myCollage(DB.series));
   if (sub === 'mine') return renderMine('serie');
   renderSearch('serie', q);
 }
@@ -904,7 +921,7 @@ function fromHash(push = false){
 addEventListener('popstate', () => fromHash(false));
 function stardate(){
   const d = new Date(), y = d.getFullYear(), start = new Date(y,0,1), end = new Date(y+1,0,1);
-  const sd = ((y - 2323) * 1000 + ((d - start) / (end - start)) * 1000).toFixed(1);
+  const sd = ((y - 1946) * 1000 + ((d - start) / (end - start)) * 1000).toFixed(1);
   $('#stardate').textContent = 'STERRENDATUM ' + sd;
 }
 stardate(); setInterval(stardate, 60000);
