@@ -678,6 +678,12 @@ async function openEpisode(id){
    ZOEKEN IN MEERDERE BRONNEN (films + series)
    ===================================================================== */
 const SRC = {
+  async imdb(q, kind){
+    const d = await getJSON(`https://v3.sg.media-imdb.com/suggestion/x/${encodeURIComponent(q.trim().toLowerCase())}.json`, 24);
+    const ok = kind === 'film' ? ['movie','tvMovie','video'] : ['tvSeries','tvMiniSeries'];
+    return (d.d||[]).filter(r => ok.includes(r.qid)).map(r => ({kind, title:r.l, year:String(r.y||''), sub:r.s||'',
+      poster:r.i?.imageUrl ? r.i.imageUrl.replace(/\._V1_.*\.jpg$/, '._V1_UX400_.jpg') : '', overview:'', source:'IMDb',
+      url:`https://www.imdb.com/title/${r.id}/`, imdbID:r.id})); },
   async tvmaze(q){ const d = await getJSON(`${TVM}/search/shows?q=${encodeURIComponent(q)}`, 24);
     return d.map(({show:s}) => ({kind:'serie', title:s.name, year:(s.premiered||'').slice(0,4), poster:s.image?.medium||'', overview:strip(s.summary),
       source:'TVmaze', url:s.url, tvmazeId:s.id, imdbID:s.externals?.imdb||null})); },
@@ -694,7 +700,7 @@ const SRC = {
     const d = await getJSON(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(term)}&gsrlimit=10&prop=pageimages|extracts|info|description&inprop=url&exintro=1&explaintext=1&exsentences=3&exlimit=max&piprop=thumbnail&pithumbsize=400&format=json&origin=*`, 24);
     let pages = Object.values(d.query?.pages || {}).sort((a,b) => a.index - b.index);
     const want = kind === 'film' ? /film|movie/i : /series|television|sitcom|anime|show/i;
-    const f = pages.filter(p => want.test(p.description || ''));
+    const f = pages.filter(p => want.test(p.description || '') && !/actress|actor|director|score|soundtrack|composer|producer|novel|album|song|character|comic|franchise|list/i.test(p.description || ''));
     if (f.length) pages = f;
     return pages.map(p => ({kind, title:p.title.replace(/ \((\d{4} )?(film|TV series|American TV series|British TV series)\)$/,''), year:(p.title.match(/\((\d{4})/)||[])[1] || (p.extract?.match(/\b(19|20)\d{2}\b/)||[''])[0],
       poster:p.thumbnail?.source||'', overview:p.extract||'', source:'Wikipedia', url:p.fullurl, sub:p.description||''})); },
@@ -710,8 +716,8 @@ const SRC = {
     return (d.results||[]).slice(0,15).map(r => ({kind, title:r.title||r.name, year:(r.release_date||r.first_air_date||'').slice(0,4),
       poster:r.poster_path?`https://image.tmdb.org/t/p/w342${r.poster_path}`:'', overview:r.overview||'', source:'TMDB', url:`https://www.themoviedb.org/${t}/${r.id}`})); }
 };
-const SRC_ORDER = {film:['omdb','tmdb','itunes','wiki'], serie:['tvmaze','omdb','tmdb','itunes','wiki']};
-const SRC_NAME = {tvmaze:'TVmaze (volledige afleveringengids)', omdb:'IMDb via OMDb', tmdb:'TMDB', itunes:'iTunes Store', wiki:'Wikipedia'};
+const SRC_ORDER = {film:['imdb','omdb','tmdb','itunes','wiki'], serie:['tvmaze','imdb','omdb','tmdb','itunes','wiki']};
+const SRC_NAME = {tvmaze:'TVmaze (volledige afleveringengids)', imdb:'IMDb', omdb:'OMDb (IMDb-database)', tmdb:'TMDB', itunes:'iTunes Store', wiki:'Wikipedia'};
 
 const listOf = kind => kind === 'film' ? DB.films : DB.series;
 const keyOf = it => (it.tvmazeId ? 'tvm' + it.tvmazeId : it.imdbID ? it.imdbID : (it.title + '|' + it.year).toLowerCase());
