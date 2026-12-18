@@ -464,7 +464,17 @@ const FR = [
   shows:[{k:'allo',q:"'Allo 'Allo!",y:'1982',t:"'Allo 'Allo!",a:'ALLO'}],
   orders:{'Kijkvolgorde':[
     {s:'allo',l:"'Allo 'Allo! seizoen 1–9",y:'1982–1992',n:'René\'s café in bezet Nouvion, het schilderij van de Gevallen Madonna en "Listen very carefully, I shall say this only once"'},
-    {f:"The Return of 'Allo 'Allo!",y:'2007',n:'Reünie-special van de BBC'}]}}
+    {f:"The Return of 'Allo 'Allo!",y:'2007',n:'Reünie-special van de BBC'}]}},
+ {key:'bla',name:'Blackadder',c:'#b8860b',wiki:'https://en.wikipedia.org/w/index.php?search=Blackadder+',
+  shows:[{k:'bla',q:'Blackadder',y:'1983',t:'Blackadder',a:'BA'}],
+  orders:{'Kijkvolgorde':[
+    {s:'bla',l:'The Black Adder (seizoen 1)',y:'1983',n:'Middeleeuwen, 1485: Prins Edmund aan het hof van Richard IV'},
+    {s:'bla',l:'Blackadder II (seizoen 2)',y:'1986',n:'Elizabethaans Engeland, met Queenie en Lord Melchett'},
+    {s:'bla',l:'Blackadder the Third (seizoen 3)',y:'1987',n:'Regency-tijd: butler van de domme Prins George'},
+    {s:'bla',l:"Blackadder's Christmas Carol",y:'1988',n:'Kerstspecial: de enige goede Blackadder'},
+    {s:'bla',l:'Blackadder Goes Forth (seizoen 4)',y:'1989',n:'De loopgraven van 1917, met het beroemde slot "Goodbyeee"'},
+    {s:'bla',l:'Blackadder: The Cavalier Years',y:'1988',n:'Korte Comic Relief-sketch'},
+    {s:'bla',l:'Blackadder: Back & Forth',y:'1999',n:'Tijdreisfilm voor de Millennium Dome'}]}}
 ];
 const SFA_NOTE = `<div class="notice"><b>⚠ Persoonlijke noot — niet canon</b><br>
 Starfleet Academy wordt in deze databank <u>niet</u> als canon beschouwd en hoort niet bij de originele Star Trek.
@@ -599,7 +609,7 @@ function setAccent(c){ document.documentElement.style.setProperty('--acc', c); }
 const CATS = [
   {k:'scifi', name:'🚀 Sci-fi', c:'#ff9c00', keys:['trek','sg','fs','ff','bsg','b7','b5','st','ua','kr','br','v']},
   {k:'anim',  name:'🎨 Animatie', c:'#ffcc33', keys:['dbz','fut','rm','pp']},
-  {k:'com',   name:'😂 Comedy', c:'#e0b03a', keys:['da','ft','mp','aa2','mup','alf']}
+  {k:'com',   name:'😂 Comedy', c:'#e0b03a', keys:['da','ft','mp','aa2','bla','mup','alf']}
 ];
 function catOf(key){ const c = CATS.find(c => c.keys.includes(key)); return c ? c.k : (FR.some(f => f.key === key) ? 'overig' : null); }
 function catList(){
