@@ -554,7 +554,34 @@ const FR = [
  {key:'orv',name:'The Orville',c:'#4fc3ff',wiki:'https://orville.fandom.com/wiki/Special:Search?query=',
   shows:[{k:'orv',q:'The Orville',y:'2017',t:'The Orville',a:'ORV'}],
   orders:{'Kijkvolgorde':[
-    {s:'orv',l:'The Orville seizoen 1–3',y:'2017–2022',n:'Seth MacFarlanes liefdesbrief aan Star Trek: The Next Generation. Seizoen 3 heet New Horizons'}]}}
+    {s:'orv',l:'The Orville seizoen 1–3',y:'2017–2022',n:'Seth MacFarlanes liefdesbrief aan Star Trek: The Next Generation. Seizoen 3 heet New Horizons'}]}},
+ {key:'duck',name:'Duckman',c:'#d4e04a',wiki:'https://en.wikipedia.org/w/index.php?search=Duckman+',
+  shows:[{k:'duck',q:'Duckman',y:'1994',t:'Duckman',a:'DUCK'}],
+  orders:{'Kijkvolgorde':[
+    {s:'duck',l:'Duckman seizoen 1–4',y:'1994–1997',n:'Privédetective Eric T. Duckman (stem: Jason Alexander), van Klasky Csupo'}]}},
+ {key:'bb',name:'Breaking Bad',c:'#4caf50',wiki:'https://breakingbad.fandom.com/wiki/Special:Search?query=',
+  shows:[{k:'bb',q:'Breaking Bad',y:'2008',t:'Breaking Bad',a:'BB'},
+         {k:'bcs',q:'Better Call Saul',y:'2015',t:'Better Call Saul',a:'BCS'}],
+  orders:{'Releasevolgorde':[
+    {s:'bb',l:'Breaking Bad seizoen 1–5',y:'2008–2013',n:'Scheikundeleraar Walter White wordt Heisenberg'},
+    {f:'El Camino: A Breaking Bad Movie',y:'2019',n:'Wat er met Jesse gebeurt na de slotaflevering'},
+    {s:'bcs',l:'Better Call Saul seizoen 1–6',y:'2015–2022',n:'Prequel over Jimmy McGill, die Saul Goodman wordt'}],
+   'Chronologisch':[
+    {s:'bcs',l:'Better Call Saul seizoen 1–5',y:'2002–2004',n:'Voor Breaking Bad'},
+    {s:'bcs',l:'Better Call Saul seizoen 6 (tot aflevering 9)',n:'Sluit aan op het begin van Breaking Bad'},
+    {s:'bb',l:'Breaking Bad seizoen 1–5',y:'2008–2010',n:'In de serie zelf: Walts 50e tot zijn 52e verjaardag'},
+    {f:'El Camino: A Breaking Bad Movie',y:'2019',n:'Direct na de slotaflevering'},
+    {s:'bcs',l:'Better Call Saul seizoen 6, afl. 10–13',n:'Het "Gene"-verhaal in zwart-wit, na Breaking Bad'}]}},
+ {key:'ds',name:'Designated Survivor',c:'#5c9dff',wiki:'https://en.wikipedia.org/w/index.php?search=Designated+Survivor+',
+  shows:[{k:'ds',q:'Designated Survivor',y:'2016',t:'Designated Survivor',a:'DS'}],
+  orders:{'Kijkvolgorde':[
+    {s:'ds',l:'Designated Survivor seizoen 1–2 (ABC)',y:'2016–2018',n:'Na een aanslag op het Capitool wordt minister Tom Kirkman (Kiefer Sutherland) ineens president'},
+    {s:'ds',l:'Designated Survivor seizoen 3 (Netflix)',y:'2019'}]}},
+ {key:'sop',name:'The Sopranos',c:'#d43a3a',wiki:'https://en.wikipedia.org/w/index.php?search=The+Sopranos+',
+  shows:[{k:'sop',q:'The Sopranos',y:'1999',t:'The Sopranos',a:'SOP'}],
+  orders:{'Kijkvolgorde':[
+    {s:'sop',l:'The Sopranos seizoen 1–6',y:'1999–2007',n:'Maffiabaas Tony Soprano uit New Jersey, bij de psychiater Dr. Melfi'},
+    {f:'The Many Saints of Newark',y:'2021',n:'Prequelfilm over de jonge Tony en zijn oom Dickie Moltisanti; kan ook vóór de serie'}]}}
 ];
 const SFA_NOTE = `<div class="notice"><b>⚠ Persoonlijke noot — niet canon</b><br>
 Starfleet Academy wordt in deze databank <u>niet</u> als canon beschouwd en hoort niet bij de originele Star Trek.
@@ -689,7 +716,8 @@ function setAccent(c){ document.documentElement.style.setProperty('--acc', c); }
 const CATS = [
   {k:'scifi', name:'🚀 Sci-fi', c:'#ff9c00', keys:['trek','sg','fs','ff','bsg','b7','b5','orv','st','ua','br','v']},
   {k:'actie', name:'💥 Actie', c:'#ff4f1f', keys:['at','mac','kr']},
-  {k:'anim',  name:'🎨 Animatie', c:'#ffcc33', keys:['dbz','fut','rm','fg','ad','dnd','ovide','pp']},
+  {k:'drama', name:'🎭 Drama', c:'#9a7bff', keys:['bb','sop','ds']},
+  {k:'anim',  name:'🎨 Animatie', c:'#ffcc33', keys:['dbz','fut','rm','fg','ad','duck','dnd','ovide','pp']},
   {k:'com',   name:'😂 Comedy', c:'#e0b03a', keys:['da','ft','mp','aa2','bla','bean','yo','bot','abfab','mash','mwc','jisk','mup','alf']}
 ];
 function catOf(key){ const c = CATS.find(c => c.keys.includes(key)); return c ? c.k : (FR.some(f => f.key === key) ? 'overig' : null); }
