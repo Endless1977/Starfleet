@@ -501,7 +501,15 @@ const FR = [
     {s:'mac',l:'MacGyver seizoen 1–7',y:'1985–1992',n:'Richard Dean Anderson met zijn Zwitsers zakmes, ducttape en paperclips'},
     {f:'MacGyver: Lost Treasure of Atlantis',y:'1994',n:'Eerste tv-film'},
     {f:'MacGyver: Trail to Doomsday',y:'1994',n:'Tweede tv-film'},
-    {s:'mac16',l:'MacGyver (reboot) seizoen 1–5',y:'2016–2021',n:'Nieuwe versie met Lucas Till'}]}}
+    {s:'mac16',l:'MacGyver (reboot) seizoen 1–5',y:'2016–2021',n:'Nieuwe versie met Lucas Till'}]}},
+ {key:'mash',name:'M*A*S*H',c:'#8fbc5a',wiki:'https://en.wikipedia.org/w/index.php?search=MASH+',
+  shows:[{k:'mash',q:'M*A*S*H',y:'1972',t:'M*A*S*H',a:'MASH'},
+         {k:'after',q:'AfterMASH',y:'1983',t:'AfterMASH',a:'AM'}],
+  orders:{'Kijkvolgorde':[
+    {f:'MASH (1970)',q:'MASH 1970',y:'1970',n:'De film van Robert Altman waar de serie op gebaseerd is'},
+    {s:'mash',l:'M*A*S*H seizoen 1–11',y:'1972–1983',n:'Het 4077th mobiele legerhospitaal in de Koreaanse Oorlog: Hawkeye, Trapper/B.J., Radar, Hot Lips, Klinger'},
+    {s:'mash',l:'Slotaflevering "Goodbye, Farewell and Amen"',y:'1983',n:'Ruim 2,5 uur lang; jarenlang de best bekeken uitzending in de Amerikaanse tv-geschiedenis'},
+    {s:'after',l:'AfterMASH',y:'1983–1985',n:'Vervolg: Potter, Klinger en Mulcahy in een veteranenziekenhuis'}]}}
 ];
 const SFA_NOTE = `<div class="notice"><b>⚠ Persoonlijke noot — niet canon</b><br>
 Starfleet Academy wordt in deze databank <u>niet</u> als canon beschouwd en hoort niet bij de originele Star Trek.
@@ -637,7 +645,7 @@ const CATS = [
   {k:'scifi', name:'🚀 Sci-fi', c:'#ff9c00', keys:['trek','sg','fs','ff','bsg','b7','b5','st','ua','br','v']},
   {k:'actie', name:'💥 Actie', c:'#ff4f1f', keys:['at','mac','kr']},
   {k:'anim',  name:'🎨 Animatie', c:'#ffcc33', keys:['dbz','fut','rm','pp']},
-  {k:'com',   name:'😂 Comedy', c:'#e0b03a', keys:['da','ft','mp','aa2','bla','bean','mup','alf']}
+  {k:'com',   name:'😂 Comedy', c:'#e0b03a', keys:['da','ft','mp','aa2','bla','bean','mash','mup','alf']}
 ];
 function catOf(key){ const c = CATS.find(c => c.keys.includes(key)); return c ? c.k : (FR.some(f => f.key === key) ? 'overig' : null); }
 function catList(){
