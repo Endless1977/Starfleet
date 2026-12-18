@@ -147,6 +147,10 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 10px var(--acc)}
 .toast.on{opacity:1}
 /* ---------- ruimtevaart ---------- */
 .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.spacemap{width:100%;max-width:820px;display:block;margin:0 auto;background:radial-gradient(circle at center,#0d1430 0,#04050c 75%);border-radius:50%;box-shadow:0 0 40px #00e5ff22 inset}
+.mapl{font-family:Antonio,sans-serif;font-size:14px;letter-spacing:.04em;paint-order:stroke;stroke:#04050c;stroke-width:3px}
+.mapl.dim{fill:#8d93b8}
+.mapo{cursor:pointer}.mapo:hover text{font-size:17px}
 .spc{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;background:var(--panel2);border:1px solid #ffffff14;border-radius:12px;padding:6px;cursor:pointer;transition:all .15s}
 .spc:hover,.spc.sel{border-color:var(--acc);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 50%,transparent)}
 .spc.honor{border-color:var(--gold);box-shadow:0 0 12px #ffcc6655}
@@ -248,6 +252,7 @@ footer{padding:6px 14px 14px 172px;color:var(--dim);font-size:12px}
 </div>
 
 <script src="ruimtevaart-data.js"></script>
+<script src="kaarten.js"></script>
 <script>
 "use strict";
 /* =====================================================================
@@ -482,7 +487,20 @@ const FR = [
     {s:'bean',l:'Mr. Bean (de originele serie)',y:'1990–1995',n:'Rowan Atkinson, de groene Mini en Teddy — 14 afleveringen plus specials'},
     {f:'Bean',q:'Bean 1997',y:'1997',n:'Eerste bioscoopfilm: Bean in Amerika'},
     {s:'beana',l:'Mr. Bean: The Animated Series',y:'2002–heden',n:'Tekenfilmversie, met Atkinson zelf als stem'},
-    {f:"Mr. Bean's Holiday",y:'2007',n:'Tweede film: Bean op weg naar de Franse Rivièra'}]}}
+    {f:"Mr. Bean's Holiday",y:'2007',n:'Tweede film: Bean op weg naar de Franse Rivièra'}]}},
+ {key:'at',name:'The A-Team',c:'#ff4f1f',wiki:'https://en.wikipedia.org/w/index.php?search=A-Team+',
+  shows:[{k:'at',q:'The A-Team',y:'1983',t:'The A-Team',a:'AT'}],
+  orders:{'Kijkvolgorde':[
+    {s:'at',l:'The A-Team seizoen 1–5',y:'1983–1987',n:'Hannibal, Face, Murdock en B.A. in het busje. "I love it when a plan comes together!"'},
+    {f:'The A-Team (2010)',q:'The A-Team 2010',y:'2010',n:'Bioscoopfilm met Liam Neeson als Hannibal'}]}},
+ {key:'mac',name:'MacGyver',c:'#4fc3ff',wiki:'https://en.wikipedia.org/w/index.php?search=MacGyver+',
+  shows:[{k:'mac',q:'MacGyver',y:'1985',t:'MacGyver (1985)',a:'MAC'},
+         {k:'mac16',q:'MacGyver',y:'2016',t:'MacGyver (2016)',a:'MAC16'}],
+  orders:{'Kijkvolgorde':[
+    {s:'mac',l:'MacGyver seizoen 1–7',y:'1985–1992',n:'Richard Dean Anderson met zijn Zwitsers zakmes, ducttape en paperclips'},
+    {f:'MacGyver: Lost Treasure of Atlantis',y:'1994',n:'Eerste tv-film'},
+    {f:'MacGyver: Trail to Doomsday',y:'1994',n:'Tweede tv-film'},
+    {s:'mac16',l:'MacGyver (reboot) seizoen 1–5',y:'2016–2021',n:'Nieuwe versie met Lucas Till'}]}}
 ];
 const SFA_NOTE = `<div class="notice"><b>⚠ Persoonlijke noot — niet canon</b><br>
 Starfleet Academy wordt in deze databank <u>niet</u> als canon beschouwd en hoort niet bij de originele Star Trek.
@@ -615,7 +633,8 @@ function allMain(){ return [...FR.map(f => ({key:f.key, name:f.name, c:f.c})), .
 function setAccent(c){ document.documentElement.style.setProperty('--acc', c); }
 /* Categorieën: nieuwe series krijgen hier een categorie; zonder vermelding komen ze onder "Overig". */
 const CATS = [
-  {k:'scifi', name:'🚀 Sci-fi', c:'#ff9c00', keys:['trek','sg','fs','ff','bsg','b7','b5','st','ua','kr','br','v']},
+  {k:'scifi', name:'🚀 Sci-fi', c:'#ff9c00', keys:['trek','sg','fs','ff','bsg','b7','b5','st','ua','br','v']},
+  {k:'actie', name:'💥 Actie', c:'#ff4f1f', keys:['at','mac','kr']},
   {k:'anim',  name:'🎨 Animatie', c:'#ffcc33', keys:['dbz','fut','rm','pp']},
   {k:'com',   name:'😂 Comedy', c:'#e0b03a', keys:['da','ft','mp','aa2','bla','bean','mup','alf']}
 ];
@@ -1222,12 +1241,12 @@ const liveOf = x => SPACE_LIVE.find(o => o.n === x.w || o.n === x.n);
 
 function openSpace(sub, push){
   sub = sub || 'honor'; STATE.sub = sub;
-  const items = [{k:'honor', label:'★ Eregalerij'}, {k:'live', label:'📡 Verste reizigers (live)'}, {k:'tijdlijn', label:'🕰 Tijdlijn'}, ...SPACE_CATS.map(([k, l]) => ({k, label:l}))];
+  const items = [{k:'honor', label:'★ Eregalerij'}, {k:'zonnestelsel', label:'☀️ Kaart zonnestelsel'}, {k:'heelal', label:'🌌 Kaart heelal'}, {k:'live', label:'📡 Verste reizigers (live)'}, {k:'tijdlijn', label:'🕰 Tijdlijn'}, ...SPACE_CATS.map(([k, l]) => ({k, label:l}))];
   subTabs(items, sub, k => go('space', k));
   setHash('space/' + sub, push);
   $('#title').textContent = 'Ruimtevaart Databank';
   clearInterval(SP.liveT);
-  if (sub === 'honor') renderHonor(); else if (sub === 'live') renderLive(); else renderSpaceList(sub);
+  if (sub === 'honor') renderHonor(); else if (sub === 'live') renderLive(); else if (sub === 'zonnestelsel') renderSolarMap(); else if (sub === 'heelal') renderCosmosMap(); else renderSpaceList(sub);
   const hon = SPACE.filter(x => x.h);
   spaceThumbs(hon.map(x => x.w), 1600).then(m => { if (STATE.fr === 'space') setBackground(hon.map(x => m[x.w]).filter(Boolean).map(url => ({type:'bg', url}))); });
 }
