@@ -995,15 +995,18 @@ async function wikiImages(title, kind){
     const page = s.query?.search?.[0]?.title; if (!page) return [];
     const d = await getJSON(`https://en.wikipedia.org/w/api.php?action=query&generator=images&titles=${encodeURIComponent(page)}&gimlimit=60&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=640&format=json&origin=*`, 168);
     return Object.values(d.query?.pages || {}).map(p => p.imageinfo?.[0] && {...p.imageinfo[0], t: p.title})
-      .filter(i => i && /jpeg|png/.test(i.mime) && i.width >= 250 && !/logo|icon|flag|symbol|signature|commons-|wiki|question_book|edit-clear/i.test(i.t))
+      .filter(i => i && /jpeg|png/.test(i.mime) && i.width >= 250 && i.width / i.height < 3.5 && !/logo|icon|flag|symbol|signature|commons-|wiki|question_book|edit-clear/i.test(i.t))
       .map(i => mk(i.thumburl, i.url, i.width, i.height, i.t.replace(/^File:/, '').replace(/\.\w+$/, '').replace(/_/g, ' '), 'wiki'));
   }catch{ return []; }
 }
 async function commonsImages(title){
+  const key = (title.includes(':') ? title.split(':').pop() : title).toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  if (key.length < 3) return [];
   try{
-    const d = await getJSON(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent('"' + title.replace(/:.*$/, m => m.length > 3 ? m : '') + '"')}&gsrlimit=40&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=640&format=json&origin=*`, 168);
+    const d = await getJSON(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent('"' + key + '"')}&gsrlimit=40&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=640&format=json&origin=*`, 168);
     return Object.values(d.query?.pages || {}).sort((a, b) => a.index - b.index).map(p => p.imageinfo?.[0] && {...p.imageinfo[0], t:p.title})
-      .filter(i => i && /jpeg|png/.test(i.mime) && i.width >= 400)
+      .filter(i => i && /jpeg|png/.test(i.mime) && i.width >= 400 && i.width / i.height < 3.5 && i.height / i.width < 3.5
+        && i.t.toLowerCase().replace(/[_-]/g, ' ').replace(/[^a-z0-9 ]/g, '').includes(key))
       .map(i => mk(i.thumburl, i.url, i.width, i.height, i.t.replace(/^File:/, '').replace(/\.\w+$/, '').replace(/_/g, ' ') + ' (Commons)', 'wiki'));
   }catch{ return []; }
 }
@@ -1055,7 +1058,7 @@ async function loadMedia(src){
   return G;
 }
 
-const MTABS = [['slides','🎞 Slides'],['posters','🖼 Posters'],['banners',"🏷 Banners & logo's"],['walls','🖥 Wallpapers'],['wiki','📰 Promo & flyers'],['ss',"✨ Screensaver & thema's"]];
+const MTABS = [['slides','🎞 Slides'],['posters','🖼 Posters'],['banners',"🏷 Banners & logo's"],['walls','🖥 Wallpapers'],['wiki','📸 Cast & promo'],['ss',"✨ Screensaver & thema's"]];
 async function openMedia(src){
   MED.src = src; MED.data = null; MED.tab = 'slides';
   $('#media').hidden = false; document.body.style.overflow = 'hidden';
@@ -1274,7 +1277,7 @@ function renderSSTab(){
       <p class="summary">Schermvullende diavoorstelling met langzame zoom, LCARS-balk, klok en sterrendatum. Het scherm blijft aan zolang hij loopt. Stoppen: muis bewegen, klikken of een toets.</p>
       <h4>Beelden</h4>
       ${chk('ssW', 'Wallpapers', G.walls.length, G.walls.length > 0)}${chk('ssS', 'Slides', G.slides.length, true)}
-      ${chk('ssP', 'Posters', G.posters.length, false)}${chk('ssPr', 'Promo & flyers', G.wiki.length, false)}
+      ${chk('ssP', 'Posters', G.posters.length, false)}${chk('ssPr', 'Cast & promo', G.wiki.length, false)}
       <h4>Instellingen</h4>
       <label>Wissel elke <select id="ssSec">${[6,8,12,20,30,60].map(n => `<option ${n === 12 ? 'selected' : ''} value="${n}">${n} sec</option>`).join('')}</select></label>
       ${chk('ssKb', 'Langzame zoom (Ken Burns)', null, true)}${chk('ssCap2', 'Bijschriften', null, true)}${chk('ssClk', 'Klok & sterrendatum', null, true)}${chk('ssShuf', 'Willekeurige volgorde', null, true)}
