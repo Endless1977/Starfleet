@@ -55,13 +55,13 @@ window.COSMOS = [
   {n:'Krabnevel', ly:6500, ra:5.58, c:'#9affd0', k:'Supernovarest', t:'De resten van een supernova die in 1054 zo fel was dat hij wekenlang overdag te zien was. In het hart draait een pulsar 30 keer per seconde.'},
   {n:'Melkwegcentrum (Sgr A*)', ly:26700, ra:17.76, c:'#ffcc66', k:'Zwart gat', t:'Het centrum van onze Melkweg, met een superzwaar zwart gat van 4 miljoen zonsmassa\'s. In 2022 voor het eerst afgebeeld door de Event Horizon Telescope.'},
   {n:'Grote Magelhaense Wolk', ly:160000, ra:5.39, c:'#c9a0ff', k:'Dwergsterrenstelsel', t:'Een begeleider van de Melkweg, met het blote oog te zien vanaf het zuidelijk halfrond.'},
-  {n:'Kleine Magelhaense Wolk', ly:200000, ra:0.88, c:'#c9a0ff', k:'Dwergsterrenstelsel', dy:-18, t:'De kleine zus van de Grote Magelhaense Wolk.'},
+  {n:'Kleine Magelhaense Wolk', ly:200000, ra:0.88, c:'#c9a0ff', k:'Dwergsterrenstelsel', dy:-16, al:1, t:'De kleine zus van de Grote Magelhaense Wolk.'},
   {n:'Andromedastelsel', ly:2.5e6, ra:0.71, c:'#8ec5ff', k:'Spiraalstelsel', dy:10, t:'Het dichtstbijzijnde grote sterrenstelsel en het verste object dat je met het blote oog kunt zien. Botst over zo\'n 4 à 5 miljard jaar met de Melkweg.'},
   {n:'Driehoeksnevel (M33)', ly:2.73e6, ra:1.56, c:'#8ec5ff', k:'Spiraalstelsel', t:'Het derde grote stelsel van de Lokale Groep, na Andromeda en de Melkweg.'},
   {n:'Virgocluster', ly:5.4e7, ra:12.45, c:'#ffd27a', k:'Cluster', dy:-14, t:'Een cluster van zo\'n 1.500 sterrenstelsels, het hart van onze Lokale Supercluster.'},
   {n:'Grote Attractor', ly:2.5e8, ra:16.25, c:'#ff9cf0', k:'Zwaartekrachtcentrum', t:'Het zwaartekrachtcentrum van de Laniakea-supercluster, waar de Melkweg en duizenden andere stelsels naartoe bewegen.'},
   {n:'3C 273 (quasar)', ly:2.4e9, ra:12.48, c:'#5dff9b', k:'Quasar', dy:20, t:'De eerste ontdekte quasar en de helderste: het actieve hart van een ver sterrenstelsel.'},
-  {n:'Kosmische achtergrondstraling', ly:4.6e10, ra:21.6, c:'#ff6b6b', k:'Rand van het waarneembare heelal', t:'Het oudste licht dat we kunnen zien, uitgezonden zo\'n 380.000 jaar na de oerknal. Door de uitdijing ligt die rand nu op ongeveer 46,5 miljard lichtjaar.'}
+  {n:'Kosmische achtergrondstraling', ly:4.6e10, ra:21.6, c:'#ff6b6b', k:'Rand van het waarneembare heelal', al:1, dy:-14, t:'Het oudste licht dat we kunnen zien, uitgezonden zo\'n 380.000 jaar na de oerknal. Door de uitdijing ligt die rand nu op ongeveer 46,5 miljard lichtjaar.'}
 ];
 
 const SVGNS = 'http://www.w3.org/2000/svg';
