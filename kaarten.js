@@ -36,32 +36,32 @@ window.PROBE_DY = {'Voyager 2':22, 'Pioneer 11':-18, 'New Horizons':4};
 /* Heelal: ly = afstand in lichtjaren, ra = rechte klimming (uren) als richting op de kaart */
 window.COSMOS = [
   {n:'Voyager 1', ly:0.00274, ra:17.2, c:'#00e5ff', k:'Sonde', t:'Het verste door mensen gemaakte voorwerp: ruim één lichtdag van huis. Om Alpha Centauri te bereiken zou Voyager 1 nog zo\'n 75.000 jaar nodig hebben (hij vliegt er overigens niet heen).', probe:'Voyager 1'},
-  {n:'Proxima Centauri', ly:4.24, ra:14.3, c:'#ff7a5c', k:'Rode dwerg', dy:16, t:'De dichtstbijzijnde ster na de zon. Draait om Alpha Centauri A en B. Heeft minstens één planeet in de leefbare zone: Proxima b. Het doel van het project Breakthrough Starshot.'},
+  {n:'Proxima Centauri', ly:4.24, ra:14.3, c:'#ff7a5c', k:'Rode dwerg', dy:-18, t:'De dichtstbijzijnde ster na de zon. Draait om Alpha Centauri A en B. Heeft minstens één planeet in de leefbare zone: Proxima b. Het doel van het project Breakthrough Starshot.'},
   {n:'Alpha Centauri A & B', ly:4.37, ra:14.66, c:'#ffe28a', k:'Dubbelster', t:'Het dichtstbijzijnde sterrenstelsel: twee zonachtige sterren plus Proxima. Aan de zuidelijke hemel de op twee na helderste ster. In Star Trek de thuisbasis van Zefram Cochrane na de eerste warpvlucht.'},
-  {n:"Barnards ster", ly:5.96, ra:17.96, c:'#ff7a5c', k:'Rode dwerg', t:'De ster met de snelste eigen beweging aan de hemel. In 2024 werden er vier kleine planeten bij gevonden.'},
+  {n:"Barnards ster", ly:5.96, ra:17.96, c:'#ff7a5c', k:'Rode dwerg', al:1, t:'De ster met de snelste eigen beweging aan de hemel. In 2024 werden er vier kleine planeten bij gevonden.'},
   {n:'Wolf 359', ly:7.86, ra:10.94, c:'#ff7a5c', k:'Rode dwerg', t:'Een van de dichtstbijzijnde sterren. Bij Trekkies bekend van de slag bij Wolf 359 (2367), waar de Borg 39 Federatieschepen vernietigden.'},
-  {n:'Sirius', ly:8.6, ra:6.75, c:'#cfe3ff', k:'Dubbelster', t:'De helderste ster aan de nachthemel, in het sterrenbeeld Grote Hond. Heeft een witte dwerg als begeleider, Sirius B.'},
-  {n:'Epsilon Eridani', ly:10.5, ra:3.55, c:'#ffc078', k:'Ster met planeet', t:'Een jonge, zonachtige ster met een stofschijf en minstens één gasreus. In Babylon 5 de ster waarbij het station staat.'},
+  {n:'Sirius', ly:8.6, ra:6.75, c:'#cfe3ff', k:'Dubbelster', al:1, t:'De helderste ster aan de nachthemel, in het sterrenbeeld Grote Hond. Heeft een witte dwerg als begeleider, Sirius B.'},
+  {n:'Epsilon Eridani', ly:10.5, ra:3.55, c:'#ffc078', k:'Ster met planeet', dy:22, t:'Een jonge, zonachtige ster met een stofschijf en minstens één gasreus. In Babylon 5 de ster waarbij het station staat.'},
   {n:'Tau Ceti', ly:11.9, ra:1.73, c:'#ffe28a', k:'Zonachtige ster', t:'Lijkt sterk op de zon en heeft mogelijk meerdere planeten. Een klassieker in sciencefiction.'},
   {n:'40 Eridani (Vulcan)', ly:16.3, ra:4.25, c:'#ffc078', k:'Drievoudige ster', t:'Een drievoudig sterrenstelsel. Gene Roddenberry en astronomen wezen 40 Eridani A aan als de ster van Spocks thuisplaneet Vulcan.'},
   {n:'Vega', ly:25, ra:18.6, c:'#cfe3ff', k:'Heldere ster', t:'Een van de helderste sterren van de noordelijke hemel. In de film Contact komt het signaal van Vega.'},
-  {n:'Arcturus', ly:36.7, ra:14.26, c:'#ffb36b', k:'Rode reus', t:'De helderste ster van het noordelijk halfrond, een oranje reus in Ossenhoeder.'},
+  {n:'Arcturus', ly:36.7, ra:14.26, c:'#ffb36b', k:'Rode reus', al:1, t:'De helderste ster van het noordelijk halfrond, een oranje reus in Ossenhoeder.'},
   {n:'TRAPPIST-1', ly:40.7, ra:23.1, c:'#ff5c5c', k:'Planetenstelsel', t:'Een kleine rode dwerg met zeven aardachtige planeten, waarvan er drie in de leefbare zone liggen.'},
-  {n:'Aldebaran', ly:65, ra:4.6, c:'#ffa060', k:'Rode reus', t:'Het rode oog van de Stier. Pioneer 10 vliegt in die richting en komt er over ongeveer twee miljoen jaar in de buurt.'},
+  {n:'Aldebaran', ly:65, ra:4.6, c:'#ffa060', k:'Rode reus', al:1, t:'Het rode oog van de Stier. Pioneer 10 vliegt in die richting en komt er over ongeveer twee miljoen jaar in de buurt.'},
   {n:'Poolster', ly:433, ra:2.53, c:'#fff3c0', k:'Superreus', t:'Staat bijna precies boven de noordpool van de aarde en lijkt daardoor stil te staan. Zeelieden navigeerden er eeuwenlang op.'},
   {n:'Pleiaden (Zevengesternte)', ly:444, ra:3.79, c:'#a8c8ff', k:'Sterrenhoop', t:'Een open sterrenhoop van jonge blauwe sterren, met het blote oog zichtbaar als een klein steelpannetje.'},
-  {n:'Betelgeuze', ly:548, ra:5.92, c:'#ff6a3d', k:'Rode superreus', t:'De rode schouder van Orion. Zal ooit als supernova ontploffen; dan is hij zelfs overdag te zien.'},
+  {n:'Betelgeuze', ly:548, ra:5.92, c:'#ff6a3d', k:'Rode superreus', al:1, t:'De rode schouder van Orion. Zal ooit als supernova ontploffen; dan is hij zelfs overdag te zien.'},
   {n:'Orionnevel', ly:1344, ra:5.59, c:'#ff8fd1', k:'Nevel', t:'Een kraamkamer van sterren, onder Orions gordel met het blote oog als vlekje te zien.'},
-  {n:'Krabnevel', ly:6500, ra:5.58, c:'#9affd0', k:'Supernovarest', dy:16, t:'De resten van een supernova die in 1054 zo fel was dat hij wekenlang overdag te zien was. In het hart draait een pulsar 30 keer per seconde.'},
+  {n:'Krabnevel', ly:6500, ra:5.58, c:'#9affd0', k:'Supernovarest', t:'De resten van een supernova die in 1054 zo fel was dat hij wekenlang overdag te zien was. In het hart draait een pulsar 30 keer per seconde.'},
   {n:'Melkwegcentrum (Sgr A*)', ly:26700, ra:17.76, c:'#ffcc66', k:'Zwart gat', t:'Het centrum van onze Melkweg, met een superzwaar zwart gat van 4 miljoen zonsmassa\'s. In 2022 voor het eerst afgebeeld door de Event Horizon Telescope.'},
   {n:'Grote Magelhaense Wolk', ly:160000, ra:5.39, c:'#c9a0ff', k:'Dwergsterrenstelsel', t:'Een begeleider van de Melkweg, met het blote oog te zien vanaf het zuidelijk halfrond.'},
-  {n:'Kleine Magelhaense Wolk', ly:200000, ra:0.88, c:'#c9a0ff', k:'Dwergsterrenstelsel', t:'De kleine zus van de Grote Magelhaense Wolk.'},
-  {n:'Andromedastelsel', ly:2.5e6, ra:0.71, c:'#8ec5ff', k:'Spiraalstelsel', t:'Het dichtstbijzijnde grote sterrenstelsel en het verste object dat je met het blote oog kunt zien. Botst over zo\'n 4 à 5 miljard jaar met de Melkweg.'},
-  {n:'Driehoeksnevel (M33)', ly:2.73e6, ra:1.56, c:'#8ec5ff', k:'Spiraalstelsel', dy:16, t:'Het derde grote stelsel van de Lokale Groep, na Andromeda en de Melkweg.'},
-  {n:'Virgocluster', ly:5.4e7, ra:12.45, c:'#ffd27a', k:'Cluster', t:'Een cluster van zo\'n 1.500 sterrenstelsels, het hart van onze Lokale Supercluster.'},
+  {n:'Kleine Magelhaense Wolk', ly:200000, ra:0.88, c:'#c9a0ff', k:'Dwergsterrenstelsel', dy:-18, t:'De kleine zus van de Grote Magelhaense Wolk.'},
+  {n:'Andromedastelsel', ly:2.5e6, ra:0.71, c:'#8ec5ff', k:'Spiraalstelsel', dy:10, t:'Het dichtstbijzijnde grote sterrenstelsel en het verste object dat je met het blote oog kunt zien. Botst over zo\'n 4 à 5 miljard jaar met de Melkweg.'},
+  {n:'Driehoeksnevel (M33)', ly:2.73e6, ra:1.56, c:'#8ec5ff', k:'Spiraalstelsel', t:'Het derde grote stelsel van de Lokale Groep, na Andromeda en de Melkweg.'},
+  {n:'Virgocluster', ly:5.4e7, ra:12.45, c:'#ffd27a', k:'Cluster', dy:-14, t:'Een cluster van zo\'n 1.500 sterrenstelsels, het hart van onze Lokale Supercluster.'},
   {n:'Grote Attractor', ly:2.5e8, ra:16.25, c:'#ff9cf0', k:'Zwaartekrachtcentrum', t:'Het zwaartekrachtcentrum van de Laniakea-supercluster, waar de Melkweg en duizenden andere stelsels naartoe bewegen.'},
-  {n:'3C 273 (quasar)', ly:2.4e9, ra:12.48, c:'#5dff9b', k:'Quasar', dy:16, t:'De eerste ontdekte quasar en de helderste: het actieve hart van een ver sterrenstelsel.'},
-  {n:'Kosmische achtergrondstraling', ly:4.6e10, ra:21, c:'#ff6b6b', k:'Rand van het waarneembare heelal', t:'Het oudste licht dat we kunnen zien, uitgezonden zo\'n 380.000 jaar na de oerknal. Door de uitdijing ligt die rand nu op ongeveer 46,5 miljard lichtjaar.'}
+  {n:'3C 273 (quasar)', ly:2.4e9, ra:12.48, c:'#5dff9b', k:'Quasar', dy:20, t:'De eerste ontdekte quasar en de helderste: het actieve hart van een ver sterrenstelsel.'},
+  {n:'Kosmische achtergrondstraling', ly:4.6e10, ra:21.6, c:'#ff6b6b', k:'Rand van het waarneembare heelal', t:'Het oudste licht dat we kunnen zien, uitgezonden zo\'n 380.000 jaar na de oerknal. Door de uitdijing ligt die rand nu op ongeveer 46,5 miljard lichtjaar.'}
 ];
 
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -86,7 +86,7 @@ function renderSolarMap(mode){
     if (mode !== 'log' && a1 > 5.6) return '';
     const r1 = rad(a1), r2 = rad(Math.min(a2, mode === 'log' ? 1e9 : 5.6));
     return `<circle cx="${C}" cy="${C}" r="${(r1 + r2) / 2}" fill="none" stroke="${col}" stroke-width="${r2 - r1}" opacity=".13"/>
-      <text x="${C}" y="${C - r2 - 4}" text-anchor="middle" class="mapl dim">${label}</text>`;
+      <text x="${C}" y="${label === 'Planetoïdengordel' ? C + r2 + 18 : C - r2 - 4}" text-anchor="middle" class="mapl dim">${label}</text>`;
   };
   g += band(2.2, 3.3, '#c9a0ff', 'Planetoïdengordel');
   if (mode === 'log'){
@@ -158,24 +158,24 @@ function renderCosmosMap(){
   for (let e = -2; e <= 10; e++){
     const r = rad(10 ** e);
     g += `<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#5c9dff" stroke-width="${e === 0 ? 1.2 : .6}" opacity="${e === 0 ? .55 : .28}"/>
-      <text x="${C + 4}" y="${C - r - 3}" class="mapl dim" style="font-size:15px">${lbl[e]}</text>`;
+      <text x="${C + r * Math.cos(1.05) + 3}" y="${C + r * Math.sin(1.05) + 5}" class="mapl dim" style="font-size:14px">${lbl[e]}</text>`;
   }
   const band = (a, b, col, label, op = .12) => {
     const r1 = rad(a), r2 = rad(b);
     return `<circle cx="${C}" cy="${C}" r="${(r1 + r2) / 2}" fill="none" stroke="${col}" stroke-width="${r2 - r1}" opacity="${op}"/>
-      <text x="${C}" y="${C + r2 - 4}" text-anchor="middle" class="mapl" fill="${col}" opacity=".8" style="font-size:16px">${label}</text>`;
+      <text x="${C - (r1 + r2) / 2 + 5}" y="${C}" text-anchor="middle" transform="rotate(-90 ${C - (r1 + r2) / 2} ${C})" class="mapl" fill="${col}" opacity=".85" style="font-size:16px">${label}</text>`;
   };
   g += band(0.03, 1.5, '#8ec5ff', 'Oortwolk (kometen)');
   g += band(1500, 50000, '#ffcc66', 'Melkweg (schijf ~100.000 lj breed)', .08);
   g += band(1e6, 5e6, '#c9a0ff', 'Lokale Groep', .07);
   g += `<circle cx="${C}" cy="${C}" r="${rad(4.6e10)}" fill="none" stroke="#ff6b6b" stroke-width="3" opacity=".5"/>`;
   g += `<circle cx="${C}" cy="${C}" r="16" fill="url(#sun2)"/><circle cx="${C}" cy="${C}" r="7" fill="#fff3a0" data-c="-1" style="cursor:pointer"/>
-    <text x="${C}" y="${C + 26}" text-anchor="middle" class="mapl" fill="#ffcc33">Zon</text>`;
+    <text x="${C}" y="${C - 14}" text-anchor="middle" class="mapl" fill="#ffcc33">Zon</text>`;
   COSMOS.forEach((o, i) => {
     const r = rad(o.ly), t = -(o.ra / 24 * 2 * Math.PI), x = C + r * Math.cos(t), y = C + r * Math.sin(t);
     g += `<g class="mapo" data-c="${i}"><circle cx="${x}" cy="${y}" r="${o.probe ? 4 : 5}" fill="${o.c}" style="filter:drop-shadow(0 0 6px ${o.c})"/>
       <circle cx="${x}" cy="${y}" r="13" fill="transparent"/>
-      <text x="${x + 8}" y="${y + 4 + (o.dy || 0)}" class="mapl" fill="${o.c}">${esc(o.n)}</text></g>`;
+      <text x="${o.al ? x - 8 : x + 8}" y="${y + 6 + (o.dy || 0)}" ${o.al ? 'text-anchor="end"' : ''} class="mapl" fill="${o.c}">${esc(o.n)}</text></g>`;
   });
   $('#left').innerHTML = `<div class="panel"><h2 style="color:var(--cyan);font-size:26px;text-shadow:0 0 12px var(--cyan)">🌌 Kaart van het heelal</h2>
     <p class="summary">Van Voyager 1 tot de rand van het waarneembare heelal. Elke ring is tien keer zo ver als de vorige. Klik op een punt voor details.</p>
