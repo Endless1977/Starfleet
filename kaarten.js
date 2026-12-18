@@ -31,6 +31,7 @@ window.PLANETS = [
 ];
 /* richting (ecliptische lengte, graden) waarin de verste sondes ons zonnestelsel verlaten, ongeveer */
 window.PROBE_DIR = {'Voyager 1':255, 'Voyager 2':290, 'Pioneer 10':70, 'Pioneer 11':285, 'New Horizons':287};
+window.PROBE_DY = {'Voyager 2':22, 'Pioneer 11':-18, 'New Horizons':4};
 
 /* Heelal: ly = afstand in lichtjaren, ra = rechte klimming (uren) als richting op de kaart */
 window.COSMOS = [
@@ -91,7 +92,7 @@ function renderSolarMap(mode){
   if (mode === 'log'){
     g += band(30, 50, '#8ec5ff', 'Kuipergordel');
     g += `<circle cx="${C}" cy="${C}" r="${rad(120)}" fill="none" stroke="#00e5ff" stroke-dasharray="6 6" opacity=".5"/>
-      <text x="${C}" y="${C + rad(120) + 16}" text-anchor="middle" class="mapl" fill="#00e5ff">Heliopauze (~120 AE): grens met de interstellaire ruimte</text>`;
+      <text x="${C}" y="${C - rad(120) - 6}" text-anchor="middle" class="mapl" fill="#00e5ff">Heliopauze (~120 AE)</text>`;
   }
   PLANETS.forEach((p, i) => {
     if (!vis(p)) return;
@@ -113,7 +114,7 @@ function renderSolarMap(mode){
       const x = SPACE.find(s => s.w === o.n), [px, py] = xy(Math.min(au, 200), PROBE_DIR[o.n] ?? 0);
       g += `<g class="mapo" data-probe="${SPACE.indexOf(x)}"><path d="M${px} ${py - 6}L${px + 5} ${py + 4}L${px - 5} ${py + 4}Z" fill="#00e5ff" style="filter:drop-shadow(0 0 5px #00e5ff)"/>
         <circle cx="${px}" cy="${py}" r="12" fill="transparent"/>
-        <text x="${px + 8}" y="${py + 4}" class="mapl" fill="#7fefff">${esc(o.n)} · ${fmtNum(au)} AE</text></g>`;
+        <text x="${px + 9}" y="${py + 6 + (PROBE_DY[o.n] || 0)}" class="mapl" fill="#7fefff" style="font-size:17px">${esc(o.n)} · ${fmtNum(au)} AE</text></g>`;
     });
   }
   $('#left').innerHTML = `<div class="panel"><h2 style="color:var(--cyan);font-size:26px;text-shadow:0 0 12px var(--cyan)">☀️ Kaart van het zonnestelsel</h2>
@@ -157,12 +158,12 @@ function renderCosmosMap(){
   for (let e = -2; e <= 10; e++){
     const r = rad(10 ** e);
     g += `<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="#5c9dff" stroke-width="${e === 0 ? 1.2 : .6}" opacity="${e === 0 ? .55 : .28}"/>
-      <text x="${C + 4}" y="${C - r - 3}" class="mapl dim" style="font-size:11px">${lbl[e]}</text>`;
+      <text x="${C + 4}" y="${C - r - 3}" class="mapl dim" style="font-size:15px">${lbl[e]}</text>`;
   }
   const band = (a, b, col, label, op = .12) => {
     const r1 = rad(a), r2 = rad(b);
     return `<circle cx="${C}" cy="${C}" r="${(r1 + r2) / 2}" fill="none" stroke="${col}" stroke-width="${r2 - r1}" opacity="${op}"/>
-      <text x="${C}" y="${C + r2 - 4}" text-anchor="middle" class="mapl" fill="${col}" opacity=".8" style="font-size:12px">${label}</text>`;
+      <text x="${C}" y="${C + r2 - 4}" text-anchor="middle" class="mapl" fill="${col}" opacity=".8" style="font-size:16px">${label}</text>`;
   };
   g += band(0.03, 1.5, '#8ec5ff', 'Oortwolk (kometen)');
   g += band(1500, 50000, '#ffcc66', 'Melkweg (schijf ~100.000 lj breed)', .08);

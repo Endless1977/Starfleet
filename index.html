@@ -67,6 +67,7 @@ nav.sub button.on .tag{color:#600}
 
 /* ---------- layout ---------- */
 main{flex:1;display:grid;grid-template-columns:minmax(360px,46%) 1fr;gap:14px;padding:14px}
+main.wide{grid-template-columns:minmax(360px,64%) 1fr}
 .col{min-width:0}
 .panel{background:var(--panel);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-left:10px solid var(--acc);border-radius:0 18px 18px 0;padding:14px 16px;backdrop-filter:blur(6px);box-shadow:0 0 30px rgba(0,0,0,.5)}
 .panel+.panel{margin-top:12px}
@@ -148,9 +149,9 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 10px var(--acc)}
 /* ---------- ruimtevaart ---------- */
 .spgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .spacemap{width:100%;max-width:820px;display:block;margin:0 auto;background:radial-gradient(circle at center,#0d1430 0,#04050c 75%);border-radius:50%;box-shadow:0 0 40px #00e5ff22 inset}
-.mapl{font-family:Antonio,sans-serif;font-size:14px;letter-spacing:.04em;paint-order:stroke;stroke:#04050c;stroke-width:3px}
+.mapl{font-family:Antonio,sans-serif;font-size:20px;letter-spacing:.04em;paint-order:stroke;stroke:#04050c;stroke-width:3px}
 .mapl.dim{fill:#8d93b8}
-.mapo{cursor:pointer}.mapo:hover text{font-size:17px}
+.mapo{cursor:pointer}.mapo:hover text{font-size:24px}
 .spc{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;background:var(--panel2);border:1px solid #ffffff14;border-radius:12px;padding:6px;cursor:pointer;transition:all .15s}
 .spc:hover,.spc.sel{border-color:var(--acc);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 50%,transparent)}
 .spc.honor{border-color:var(--gold);box-shadow:0 0 12px #ffcc6655}
@@ -662,7 +663,7 @@ function go(fr, sub, push = true){
   const t = allMain().find(x => x.key === fr) || allMain()[0];
   setAccent(t.c);
   $('#title').textContent = fr === 'trek' ? 'Starfleet Databank' : t.name.replace(/^\S+\s(?=\S)/u, m => /\p{L}/u.test(m) ? m : '') + ' Databank';
-  clearInterval(SP.liveT); SP.liveT = null;
+  clearInterval(SP.liveT); SP.liveT = null; $('main').classList.remove('wide');
   const f = FR.find(x => x.key === fr);
   if (f) return openFranchise(f, sub, push);
   if (fr === 'space') return openSpace(sub, push);
@@ -1246,6 +1247,7 @@ function openSpace(sub, push){
   setHash('space/' + sub, push);
   $('#title').textContent = 'Ruimtevaart Databank';
   clearInterval(SP.liveT);
+  $('main').classList.toggle('wide', sub === 'zonnestelsel' || sub === 'heelal');
   if (sub === 'honor') renderHonor(); else if (sub === 'live') renderLive(); else if (sub === 'zonnestelsel') renderSolarMap(); else if (sub === 'heelal') renderCosmosMap(); else renderSpaceList(sub);
   const hon = SPACE.filter(x => x.h);
   spaceThumbs(hon.map(x => x.w), 1600).then(m => { if (STATE.fr === 'space') setBackground(hon.map(x => m[x.w]).filter(Boolean).map(url => ({type:'bg', url}))); });
