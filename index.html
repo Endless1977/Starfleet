@@ -739,7 +739,7 @@ function renderShow(filter = ''){
   inp.oninput = () => { clearTimeout(renderShow.h); renderShow.h = setTimeout(() => renderShow(inp.value), 220); };
   if (keepFocus){ inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
   $('#mediaBtn').onclick = () => openMedia({type:'tvm', id:show.id, name:show.name, kind:'serie', ex:ctx.meta && ctx.meta.ex});
-  $('#castBtn').onclick = () => { STATE.ep = null; document.querySelectorAll('.ep.sel').forEach(x=>x.classList.remove('sel')); renderCast(); };
+  $('#castBtn').onclick = () => { STATE.ep = null; document.querySelectorAll('.ep.sel').forEach(x=>x.classList.remove('sel')); renderCast(false); };
   $('#toggleAll').onclick = () => { const ss = document.querySelectorAll('.season'); const close = [...ss].some(s => !s.classList.contains('closed')); ss.forEach(s => s.classList.toggle('closed', close)); };
   document.querySelectorAll('.season>h3').forEach(h => h.onclick = () => h.parentElement.classList.toggle('closed'));
   document.querySelectorAll('.ep').forEach(row => {
@@ -760,15 +760,18 @@ function personHTML(name, sub, img, url){
     ${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span class="ph"></span>'}
     <div><b>${esc(name)}</b><small>${esc(sub||'')}</small></div></a>`;
 }
-function renderCast(){
+function renderCast(all){
   const {show, ctx} = CUR;
-  const cast = show._embedded.cast || [];
+  const castAll = show._embedded.cast || [], LIM = 48;
+  const cast = all ? castAll : castAll.slice(0, LIM);
   $('#right').innerHTML = `<div class="panel det">
     <h2>${esc(show.name)}</h2><div class="meta">Vaste crew &amp; characters · klik links op een aflevering voor details</div>
     ${ctx.meta && ctx.meta.warn ? SFA_NOTE : ''}
-    <h4>Characters (${cast.length})</h4>
+    <h4>Characters (${castAll.length})</h4>
     <div class="people">${cast.map(c => personHTML(c.character.name, c.person.name, c.character.image?.medium || c.person.image?.medium, c.person.url)).join('') || '<span class="muted">Geen castgegevens.</span>'}</div>
+    ${!all && castAll.length > LIM ? `<div class="tools"><button class="btn ghost" id="castAll">Toon alle ${castAll.length} characters</button></div>` : ''}
   </div>`;
+  if ($('#castAll')) $('#castAll').onclick = () => renderCast(true);
 }
 
 async function openEpisode(id){
