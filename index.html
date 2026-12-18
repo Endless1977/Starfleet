@@ -162,6 +162,12 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 10px var(--acc)}
 .mzalb{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .mzalb a{color:var(--text);text-decoration:none;font-size:12px}.mzalb img{width:100%;aspect-ratio:1;border-radius:6px;display:block;margin-bottom:4px}
 .mzalb b{display:block;line-height:1.2}.mzalb small{color:var(--dim)}
+.fcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.fcc{display:block;text-decoration:none;color:var(--text);background:var(--panel2);border:1px solid #ffffff14;border-left:5px solid var(--mc);border-radius:10px;padding:8px 10px;transition:all .15s}
+.fcc:hover{border-color:var(--mc);box-shadow:0 0 12px color-mix(in srgb,var(--mc) 50%,transparent)}
+.fcc b{display:block;font-family:Antonio;font-size:18px;letter-spacing:.04em;color:var(--mc)}.fcc small{display:block;color:var(--dim);font-size:12px}
+.fcbar{display:block;height:5px;border-radius:3px;background:#ffffff14;margin:6px 0 3px;overflow:hidden}.fcbar i{display:block;height:100%;background:var(--mc)}
+.order li.sel{outline:1px solid var(--acc);border-radius:8px}
 .spacemap{width:100%;max-width:820px;display:block;margin:0 auto;background:radial-gradient(circle at center,#0d1430 0,#04050c 75%);border-radius:50%;box-shadow:0 0 40px #00e5ff22 inset}
 .mapl{font-family:Antonio,sans-serif;font-size:20px;letter-spacing:.04em;paint-order:stroke;stroke:#04050c;stroke-width:3px}
 .mapl.dim{fill:#8d93b8}
@@ -269,6 +275,7 @@ footer{padding:6px 14px 14px 172px;color:var(--dim);font-size:12px}
 <script src="ruimtevaart-data.js"></script>
 <script src="kaarten.js"></script>
 <script src="muziek.js"></script>
+<script src="films.js"></script>
 <script>
 "use strict";
 /* =====================================================================
@@ -1386,11 +1393,14 @@ function myCollage(list){
 function openFilms(sub, push){
   let q = '';
   if (sub && sub.startsWith('search:')){ q = sub.slice(7); sub = 'search'; }
-  sub = sub || (DB.films.length ? 'mine' : 'search');
+  sub = sub || 'cols';
   STATE.sub = sub;
-  subTabs([{k:'search',label:'🔍 Zoeken in bronnen'},{k:'mine',label:`★ Mijn films (${DB.films.length})`}], sub, k => go('films', k));
+  subTabs([{k:'cols',label:'🎬 Collecties'},{k:'search',label:'🔍 Zoeken in bronnen'},{k:'mine',label:`★ Mijn films (${DB.films.length})`},
+    ...(sub.startsWith('col-') ? [{k:sub, label:'▸ ' + ((FILM_COLS.find(c => 'col-' + c.k === sub) || {}).name || '')}] : [])], sub, k => go('films', k));
   setHash('films/' + sub + (q ? ':' + encodeURIComponent(q) : ''), push);
   setBackground(myCollage(DB.films));
+  if (sub === 'cols') return renderCollections();
+  if (sub.startsWith('col-')) return renderCollection(sub.slice(4));
   if (sub === 'mine') return renderMine('film');
   renderSearch('film', q);
 }
