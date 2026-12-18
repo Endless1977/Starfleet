@@ -207,22 +207,34 @@ async function showArtist(a){
   try{
     const ar = await dzArtist(a); if (showArtist.t !== tok) return;
     if (!ar) throw 0;
-    const [top, alb] = await Promise.all([jsonp(`${DZ}/artist/${ar.id}/top?limit=10`), jsonp(`${DZ}/artist/${ar.id}/albums?limit=100`)]);
+    const [top, alb] = await Promise.all([jsonp(`${DZ}/artist/${ar.id}/top?limit=10`), dzAlbums(ar.id)]);
     if (showArtist.t !== tok) return;
     const tr = (top && top.data) || [];
     $('#mzTop').innerHTML = tr.length ? `<ol class="mztracks">${tr.map((t, i) => `<li><button class="mzplay" data-p="${esc(t.preview || '')}" ${t.preview ? '' : 'disabled'} title="Fragment afspelen">▶</button>
       <img src="${esc(t.album?.cover_small || '')}" alt="" loading="lazy"><span><b>${esc(t.title)}</b><small>${esc(t.album?.title || '')} · ${Math.floor(t.duration / 60)}:${String(t.duration % 60).padStart(2, '0')}</small></span></li>`).join('')}</ol>` : '<p class="muted">Geen nummers gevonden.</p>';
     $('#mzTop').querySelectorAll('.mzplay').forEach(b => b.onclick = () => playPreview(b));
-    const seen = new Set(), albums = ((alb && alb.data) || []).filter(x => x.record_type === 'album' && !seen.has(norm(x.title)) && seen.add(norm(x.title)))
+    const seen = new Set(), albums = (alb || []).filter(x => x.record_type === 'album' && !seen.has(norm(x.title)) && seen.add(norm(x.title)))
       .sort((x, y) => (x.release_date || '').localeCompare(y.release_date || ''));
-    $('#mzAlb').innerHTML = albums.length ? `<div class="mzalb">${albums.map(x => `<a href="${esc(x.link)}" target="_blank" rel="noopener" title="${esc(x.title)}"><img src="${esc(x.cover_medium)}" alt="" loading="lazy"><b>${esc(x.title)}</b><small>${esc((x.release_date || '').slice(0, 4))}</small></a>`).join('')}</div>
-      <p class="muted" style="font-size:12px">Volgens Deezer (${ar.fans ? ar.fans.toLocaleString('nl-NL') + ' fans' : ''}). Heruitgaven en verzamelalbums kunnen ertussen staan.</p>` : '<p class="muted">Geen albums gevonden.</p>';
+    const albHtml = arr => arr.map(x => `<a href="${esc(x.link)}" target="_blank" rel="noopener" title="${esc(x.title)}"><img src="${esc(x.cover_medium)}" alt="" loading="lazy"><b>${esc(x.title)}</b><small>${esc((x.release_date || '').slice(0, 4))}</small></a>`).join('');
+    $('#mzAlb').innerHTML = albums.length ? `<div class="mzalb">${albHtml(albums.slice(0, 24))}</div>
+      ${albums.length > 24 ? `<button class="btn" id="mzMore" style="margin-top:8px">Toon alle ${albums.length} albums</button>` : ''}
+      <p class="muted" style="font-size:12px">${albums.length} albums volgens Deezer (${ar.fans ? ar.fans.toLocaleString('nl-NL') + ' fans' : ''}). Heruitgaven en verzamelalbums kunnen ertussen staan; Deezer geeft vaak de datum van de heruitgave.</p>` : '<p class="muted">Geen albums gevonden.</p>';
+    if ($('#mzMore')) $('#mzMore').onclick = () => { $('#mzAlb .mzalb').innerHTML = albHtml(albums); $('#mzMore').remove(); };
     const covers = albums.map(x => x.cover_xl || x.cover_big).filter(Boolean);
     if (covers.length && STATE.fr === 'music'){
       const slides = []; for (let i = 0; i < covers.length && i < 20; i += 5) slides.push({type:'collage', urls:covers.slice(i, i + 5)});
       setBackground(slides);
     }
   }catch{ if (showArtist.t === tok){ $('#mzTop').innerHTML = '<p class="muted">Deezer is nu niet bereikbaar.</p>'; $('#mzAlb').innerHTML = ''; } }
+}
+async function dzAlbums(id){
+  const out = [];
+  for (let i = 0; i < 4; i++){
+    const r = await jsonp(`${DZ}/artist/${id}/albums?limit=100&index=${i * 100}`);
+    const d = (r && r.data) || []; out.push(...d);
+    if (!r || !r.next || d.length < 100) break;
+  }
+  return out;
 }
 function stopPreview(){ if (MZ.audio){ MZ.audio.pause(); MZ.audio = null; } if (MZ.playing){ MZ.playing.textContent = '▶'; MZ.playing.classList.remove('on'); MZ.playing = null; } }
 function playPreview(btn){
