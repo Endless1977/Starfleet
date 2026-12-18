@@ -47,7 +47,14 @@ header{display:grid;grid-template-columns:150px 1fr auto;gap:8px;padding:12px 14
 .badge small{color:var(--dim);font-size:13px}
 
 /* ---------- tabs ---------- */
-nav.main{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0 172px}
+nav.cat{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0 172px;align-items:center}
+nav.cat button{border:0;border-radius:18px 0 0 18px;padding:7px 18px;font-family:Antonio;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:#0b0b12;background:var(--c);opacity:.6;transition:all .2s}
+nav.cat button:hover{opacity:1;box-shadow:0 0 14px var(--c)}
+nav.cat button.on{opacity:1;box-shadow:0 0 18px var(--c),inset 0 0 0 2px #fff6}
+nav.cat button[data-k]{border-radius:0 18px 18px 0}
+nav.cat .cnt{font-size:12px;background:#0b0b1255;border-radius:9px;padding:0 6px;margin-left:4px}
+nav.cat .gap{flex:1;min-width:12px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--acc),transparent);opacity:.5}
+nav.main{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 0 172px}
 nav.main button,nav.sub button{border:0;border-radius:18px;padding:7px 16px;font-family:Antonio;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:#0b0b12;background:var(--c,var(--lilac));opacity:.72;transition:all .2s}
 nav.main button:hover,nav.sub button:hover{opacity:1;box-shadow:0 0 14px var(--c)}
 nav.main button.on{opacity:1;box-shadow:0 0 18px var(--c),inset 0 0 0 2px #fff6}
@@ -196,7 +203,7 @@ footer{padding:6px 14px 14px 172px;color:var(--dim);font-size:12px}
 @media (max-width:900px){
   header{grid-template-columns:70px 1fr}.badge{display:none}
   .hbar h1{font-size:24px}
-  nav.main,nav.sub,footer{padding-left:14px}
+  nav.cat,nav.main,nav.sub,footer{padding-left:14px}
   main{grid-template-columns:1fr}#right{position:static;max-height:none}
   .bgl img{max-width:30vw;height:60vh}
 }
@@ -214,6 +221,7 @@ footer{padding:6px 14px 14px 172px;color:var(--dim);font-size:12px}
     </div>
     <div class="badge"><b>ENDLESS</b><small id="stardate">STERRENDATUM —</small></div>
   </header>
+  <nav class="cat" id="catTabs"></nav>
   <nav class="main" id="mainTabs"></nav>
   <nav class="sub" id="subTabs"></nav>
   <main>
@@ -587,12 +595,32 @@ const EXTRA_TABS = [
 ];
 function allMain(){ return [...FR.map(f => ({key:f.key, name:f.name, c:f.c})), ...EXTRA_TABS]; }
 function setAccent(c){ document.documentElement.style.setProperty('--acc', c); }
+/* Categorieën: nieuwe series krijgen hier een categorie; zonder vermelding komen ze onder "Overig". */
+const CATS = [
+  {k:'scifi', name:'🚀 Sci-fi', c:'#ff9c00', keys:['trek','sg','fs','ff','bsg','b7','b5','st','ua','kr','br','v']},
+  {k:'anim',  name:'🎨 Animatie', c:'#ffcc33', keys:['dbz','fut','rm','pp']},
+  {k:'com',   name:'😂 Comedy', c:'#e0b03a', keys:['da','ft','mp','aa2','mup','alf']}
+];
+function catOf(key){ const c = CATS.find(c => c.keys.includes(key)); return c ? c.k : (FR.some(f => f.key === key) ? 'overig' : null); }
+function catList(){
+  const out = CATS.map(c => ({...c, fr: c.keys.map(k => FR.find(f => f.key === k)).filter(Boolean)}));
+  const rest = FR.filter(f => !CATS.some(c => c.keys.includes(f.key)));
+  if (rest.length) out.push({k:'overig', name:'📺 Overig', c:'#8ec5ff', fr: rest});
+  return out;
+}
 function renderMainTabs(){
-  $('#mainTabs').innerHTML = allMain().map(t => `<button style="--c:${t.c}" data-k="${t.key}" class="${STATE.fr===t.key?'on':''}">${esc(t.name)}</button>`).join('');
-  $('#mainTabs').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.k));
+  const cats = catList(), active = STATE.cat || catOf(STATE.fr);
+  const cur = cats.find(c => c.k === active);
+  $('#catTabs').innerHTML = cats.map(c => `<button style="--c:${c.c}" data-c="${c.k}" class="${active===c.k?'on':''}">${esc(c.name)} <span class="cnt">${c.fr.length}</span></button>`).join('')
+    + '<span class="gap"></span>'
+    + EXTRA_TABS.map(t => `<button style="--c:${t.c}" data-k="${t.key}" class="${STATE.fr===t.key?'on':''}">${esc(t.name)}</button>`).join('');
+  $('#mainTabs').innerHTML = cur ? cur.fr.map(t => `<button style="--c:${t.c}" data-k="${t.key}" class="${STATE.fr===t.key?'on':''}">${esc(t.name)}</button>`).join('') : '';
+  $('#mainTabs').style.display = cur ? '' : 'none';
+  $('#catTabs').querySelectorAll('button[data-c]').forEach(b => b.onclick = () => { STATE.cat = b.dataset.c; renderMainTabs(); });
+  document.querySelectorAll('#catTabs button[data-k], #mainTabs button').forEach(b => b.onclick = () => go(b.dataset.k));
 }
 function go(fr, sub, push = true){
-  STATE.fr = fr; STATE.sub = sub || null; STATE.ep = null;
+  STATE.fr = fr; STATE.sub = sub || null; STATE.ep = null; STATE.cat = null;
   renderMainTabs();
   const t = allMain().find(x => x.key === fr) || allMain()[0];
   setAccent(t.c);
