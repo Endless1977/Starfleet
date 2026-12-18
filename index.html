@@ -1196,7 +1196,7 @@ async function themePack(onlyTheme){
       try{
         const r = await fetch(it.full + (tryN ? (it.full.includes('?') ? '&' : '?') + 'r=' + tryN : ''), {cache: tryN ? 'reload' : 'default'});
         if (!r.ok) throw 0;
-        files.push({name:`${name}/${names[files.length]}`, data:new Uint8Array(await r.arrayBuffer())}); ok = true;
+        files.push({name:`${name}/${String(files.length + 1).padStart(2, "0")}.${extOf(it.full)}`, data:new Uint8Array(await r.arrayBuffer())}); ok = true;
       }catch{ await sleep(700 * (tryN + 1)); }
     }
     if (!ok) fails.push(it.full);
