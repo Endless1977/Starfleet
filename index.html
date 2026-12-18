@@ -1186,16 +1186,23 @@ async function themePack(onlyTheme){
   imgs = imgs.slice(0, 40);
   if (!imgs.length) return toast('Geen wallpapers beschikbaar voor een thema');
   const names = imgs.map((it, k) => `${String(k + 1).padStart(2, '0')}.${extOf(it.full)}`);
-  const theme = themeText(name, dir, names[0], accentHex());
   const enc = new TextEncoder();
-  if (onlyTheme) return saveBlob(new Blob([theme], {type:'text/plain'}), `${name}.theme`);
+  if (onlyTheme) return saveBlob(new Blob([themeText(name, dir, names[0], accentHex())], {type:'text/plain'}), `${name}.theme`);
   const files = [], fails = [];
   for (const [k, it] of imgs.entries()){
     toast(`Wallpapers ophalen… ${k + 1}/${imgs.length}`);
-    try{ const r = await fetch(it.full); if (!r.ok) throw 0; files.push({name:`${name}/${names[k]}`, data:new Uint8Array(await r.arrayBuffer())}); }
-    catch{ fails.push(it.full); }
+    let ok = false;
+    for (let tryN = 0; tryN < 3 && !ok; tryN++){
+      try{
+        const r = await fetch(it.full + (tryN ? (it.full.includes('?') ? '&' : '?') + 'r=' + tryN : ''), {cache: tryN ? 'reload' : 'default'});
+        if (!r.ok) throw 0;
+        files.push({name:`${name}/${names[files.length]}`, data:new Uint8Array(await r.arrayBuffer())}); ok = true;
+      }catch{ await sleep(700 * (tryN + 1)); }
+    }
+    if (!ok) fails.push(it.full);
   }
   if (!files.length){ toast('Downloaden geblokkeerd door de bron — gebruik de losse afbeeldingen'); return; }
+  const theme = themeText(name, dir, files[0].name.split('/').pop(), accentHex());
   const readme = `Starfleet Databank — Windows-thema "${name}"\r\n\r\n1. Pak deze zip uit in je map Afbeeldingen\\Starfleet\r\n   (zodat je ${dir} krijgt).\r\n2. Dubbelklik op "${name}.theme".\r\n   Windows zet de wallpapers als diavoorstelling (elke 10 minuten, willekeurig),\r\n   donkere modus en de accentkleur van de serie.\r\n` + (fails.length ? `\r\nDeze afbeeldingen konden niet worden opgehaald:\r\n${fails.join('\r\n')}\r\n` : '');
   files.push({name:`${name}.theme`, data:enc.encode(theme)}, {name:'LEESMIJ.txt', data:enc.encode(readme)});
   saveBlob(makeZip(files), `${name} - Starfleet thema.zip`);
@@ -1269,7 +1276,8 @@ addEventListener('keydown', e => {
 
 function renderSSTab(){
   const G = MED.data, src = MED.src;
-  const url = src.type === 'tvm' ? location.href.split('#')[0] + '#ss/tvm/' + src.id : '';
+  const base = /github\.io$/.test(location.hostname) ? location.href.split('#')[0] : 'https://endless1977.github.io/Starfleet/';
+  const url = src.type === 'tvm' ? base + '#ss/tvm/' + src.id : '';
   const q = encodeURIComponent(src.name);
   const chk = (id, label, n, on) => `<label style="display:block"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} ${n === 0 ? 'disabled' : ''}> ${label}${n != null ? ` <span class="muted">(${n})</span>` : ''}</label>`;
   $('#mBody').innerHTML = `<div class="ssgrid">
