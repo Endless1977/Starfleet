@@ -151,7 +151,7 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 10px var(--acc)}
 .honorgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
 .hcard{position:relative;border-radius:16px;overflow:hidden;min-height:300px;background:#0b0f1e center/cover no-repeat;border:2px solid var(--gold);box-shadow:0 0 24px #ffcc6655;cursor:pointer;display:flex;align-items:flex-end;transition:transform .2s}
 .hcard:hover{transform:scale(1.02);box-shadow:0 0 36px #ffcc66aa}
-.hcard .ov{background:linear-gradient(transparent,rgba(0,0,0,.92) 40%);padding:40px 14px 14px;width:100%}
+.hcard{font-size:0}.hcard .ov{font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.92) 40%);padding:40px 14px 14px;width:100%}
 .hcard h3{color:var(--gold);font-size:26px;text-shadow:0 0 12px #ffcc6699}
 .km{color:var(--cyan);font-family:Antonio;letter-spacing:.04em;text-shadow:0 0 8px var(--cyan)}
 .hcard .km{font-size:18px;margin-top:6px}
@@ -1129,7 +1129,24 @@ function spCard(x){
 function bindCards(root){
   root.querySelectorAll('[data-i]').forEach(c => c.onclick = () => { root.querySelectorAll('.sel').forEach(s => s.classList.remove('sel')); c.classList.add('sel'); showProbe(SPACE[+c.dataset.i]); });
   const els = [...root.querySelectorAll('.spt')];
-  spaceThumbs(els.map(e => e.dataset.w)).then(m => els.forEach(e => { if (m[e.dataset.w]) e.style.backgroundImage = `url("${m[e.dataset.w]}")`; else e.textContent = '🛰'; }));
+  spaceThumbs(els.map(e => e.dataset.w)).then(m => queueImgs(els.map(e => [e, m[e.dataset.w]])));
+}
+/* afbeeldingen rustig na elkaar laden (Wikimedia weigert te veel tegelijk) */
+function queueImgs(pairs){
+  const q = [...pairs]; let running = 0;
+  const next = () => {
+    while (running < 4 && q.length){
+      const [el, url] = q.shift();
+      if (!url){ el.textContent = '🛰'; continue; }
+      running++;
+      const load = tries => { const im = new Image();
+        im.onload = () => { el.style.backgroundImage = `url("${url}")`; el.textContent = ''; running--; next(); };
+        im.onerror = () => { if (tries < 2) setTimeout(() => load(tries + 1), 1500 * (tries + 1)); else { el.textContent = '🛰'; running--; next(); } };
+        im.src = url; };
+      load(0);
+    }
+  };
+  next();
 }
 function renderSpaceList(cat){
   const label = cat === 'tijdlijn' ? '🕰 Tijdlijn van de ruimtevaart' : (SPACE_CATS.find(c => c[0] === cat) || [, cat])[1];
@@ -1164,7 +1181,7 @@ function renderHonor(){
       ${liveOf(x) ? `<div class="km" data-live="${esc(liveOf(x).n)}"></div>` : ''}</div></div>`).join('')}</div></div>
     <div class="panel"><h2 style="color:var(--acc);font-size:22px">Ook in deze databank</h2><div class="chips">${SPACE_CATS.map(([k, l]) => `<a class="chip link" href="#space/${k}">${l} (${SPACE.filter(x => x.c === k).length})</a>`).join('')}<a class="chip link" href="#space/tijdlijn">🕰 Tijdlijn (${SPACE.length})</a></div></div>`;
   $('#left').querySelectorAll('.hcard').forEach(c => c.onclick = () => showProbe(SPACE[+c.dataset.i]));
-  spaceThumbs(hon.map(x => x.w), 800).then(m => $('#left').querySelectorAll('.hcard').forEach(c => { if (m[c.dataset.w]) c.style.backgroundImage = `url("${m[c.dataset.w]}")`; }));
+  spaceThumbs(hon.map(x => x.w), 800).then(m => queueImgs([...$('#left').querySelectorAll('.hcard')].map(c => [c, m[c.dataset.w]])));
   tickLive(); SP.liveT = setInterval(tickLive, 250);
   showProbe(hon[1]);
 }
