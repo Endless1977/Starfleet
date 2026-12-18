@@ -87,7 +87,7 @@ window.ARTISTS = [
   {c:'nl', n:'Earth & Fire', dz:'Earth And Fire', w:'Earth and Fire', l:'Den Haag', j:'1968–', t:'Symfonische rock en pop met zangeres Jerney Kaagman.', h:['Weekend','Memories','Seasons','Storm and Thunder']},
   {c:'nl', n:'De Raggende Manne', w:'De Raggende Manne', l:'Amsterdam', j:'jaren 80–', t:'Amsterdamse hardrockband met cabareteske Nederlandstalige teksten.', h:[]},
   {c:'nl', n:'Joost Belinfante', w:'Joost Belinfante', l:'Amsterdam', j:'jaren 60–', t:'Amsterdamse zanger, gitarist en radio- en tv-maker.', h:[]},
-  {c:'nl', n:'Corry en de Rekels', w:'Corry en de Rekels', l:'Nederland', j:'jaren 70–', t:'Nederlandstalige feest- en schlagerband rond zangeres Corry.', h:[]},
+  {c:'nl', n:'Corry en de Rekels', w:'Corry en de Rekels', l:'Nederland', j:'jaren 60–', t:'Nederlandstalige band rond zangeres Corry Konings.', h:['Huilen is voor jou te laat']},
   {c:'nl', n:'Herman Brood', dz:'Herman Brood & His Wild Romance', w:'Herman Brood', l:'Zwolle', j:'1964–2001', t:'Rock-\'n-rolljunkie, pianist en schilder, met His Wild Romance.', h:['Saturday Night','Never Be Clever','Rock & Roll Junkie']},
   {c:'nl', n:'Shocking Blue', w:'Shocking Blue', l:'Den Haag', j:'1967–1974', t:'Met zangeres Mariska Veres. Venus werd in 1970 een nummer 1-hit in Amerika.', h:['Venus','Never Marry a Railroad Man']},
   {c:'nl', n:'Doe Maar', w:'Doe Maar band', l:'Nederland', j:'1978–1984 (en reünies)', t:'Ska en reggae in het Nederlands, met Henny Vrienten en Ernst Jansz: de Doe Maar-gekte van de vroege jaren tachtig.', h:['Is dit alles','De bom','Smoorverliefd','Pa']},
