@@ -474,7 +474,15 @@ const FR = [
     {s:'bla',l:"Blackadder's Christmas Carol",y:'1988',n:'Kerstspecial: de enige goede Blackadder'},
     {s:'bla',l:'Blackadder Goes Forth (seizoen 4)',y:'1989',n:'De loopgraven van 1917, met het beroemde slot "Goodbyeee"'},
     {s:'bla',l:'Blackadder: The Cavalier Years',y:'1988',n:'Korte Comic Relief-sketch'},
-    {s:'bla',l:'Blackadder: Back & Forth',y:'1999',n:'Tijdreisfilm voor de Millennium Dome'}]}}
+    {s:'bla',l:'Blackadder: Back & Forth',y:'1999',n:'Tijdreisfilm voor de Millennium Dome'}]}},
+ {key:'bean',name:'Mr. Bean',c:'#9acd32',wiki:'https://en.wikipedia.org/w/index.php?search=Mr.+Bean+',
+  shows:[{k:'bean',q:'Mr. Bean',y:'1990',t:'Mr. Bean',a:'MB'},
+         {k:'beana',q:'Mr. Bean: The Animated Series',y:'2002',t:'Mr. Bean: The Animated Series',a:'MBA'}],
+  orders:{'Kijkvolgorde':[
+    {s:'bean',l:'Mr. Bean (de originele serie)',y:'1990–1995',n:'Rowan Atkinson, de groene Mini en Teddy — 14 afleveringen plus specials'},
+    {f:'Bean',q:'Bean 1997',y:'1997',n:'Eerste bioscoopfilm: Bean in Amerika'},
+    {s:'beana',l:'Mr. Bean: The Animated Series',y:'2002–heden',n:'Tekenfilmversie, met Atkinson zelf als stem'},
+    {f:"Mr. Bean's Holiday",y:'2007',n:'Tweede film: Bean op weg naar de Franse Rivièra'}]}}
 ];
 const SFA_NOTE = `<div class="notice"><b>⚠ Persoonlijke noot — niet canon</b><br>
 Starfleet Academy wordt in deze databank <u>niet</u> als canon beschouwd en hoort niet bij de originele Star Trek.
@@ -609,7 +617,7 @@ function setAccent(c){ document.documentElement.style.setProperty('--acc', c); }
 const CATS = [
   {k:'scifi', name:'🚀 Sci-fi', c:'#ff9c00', keys:['trek','sg','fs','ff','bsg','b7','b5','st','ua','kr','br','v']},
   {k:'anim',  name:'🎨 Animatie', c:'#ffcc33', keys:['dbz','fut','rm','pp']},
-  {k:'com',   name:'😂 Comedy', c:'#e0b03a', keys:['da','ft','mp','aa2','bla','mup','alf']}
+  {k:'com',   name:'😂 Comedy', c:'#e0b03a', keys:['da','ft','mp','aa2','bla','bean','mup','alf']}
 ];
 function catOf(key){ const c = CATS.find(c => c.keys.includes(key)); return c ? c.k : (FR.some(f => f.key === key) ? 'overig' : null); }
 function catList(){
