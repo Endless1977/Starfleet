@@ -151,7 +151,7 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 10px var(--acc)}
 .honorgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
 .hcard{position:relative;border-radius:16px;overflow:hidden;min-height:300px;background:#0b0f1e center/cover no-repeat;border:2px solid var(--gold);box-shadow:0 0 24px #ffcc6655;cursor:pointer;display:flex;align-items:flex-end;transition:transform .2s}
 .hcard:hover{transform:scale(1.02);box-shadow:0 0 36px #ffcc66aa}
-.hcard{font-size:0}.hcard .ov{font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.92) 40%);padding:40px 14px 14px;width:100%}
+.hcard .ov{background:linear-gradient(transparent,rgba(0,0,0,.92) 40%);padding:40px 14px 14px;width:100%}
 .hcard h3{color:var(--gold);font-size:26px;text-shadow:0 0 12px #ffcc6699}
 .km{color:var(--cyan);font-family:Antonio;letter-spacing:.04em;text-shadow:0 0 8px var(--cyan)}
 .hcard .km{font-size:18px;margin-top:6px}
@@ -1137,11 +1137,12 @@ function queueImgs(pairs){
   const next = () => {
     while (running < 4 && q.length){
       const [el, url] = q.shift();
-      if (!url){ el.textContent = '🛰'; continue; }
+      const isT = el.classList.contains('spt');
+      if (!url){ if (isT) el.textContent = '🛰'; continue; }
       running++;
       const load = tries => { const im = new Image();
-        im.onload = () => { el.style.backgroundImage = `url("${url}")`; el.textContent = ''; running--; next(); };
-        im.onerror = () => { if (tries < 2) setTimeout(() => load(tries + 1), 1500 * (tries + 1)); else { el.textContent = '🛰'; running--; next(); } };
+        im.onload = () => { el.style.backgroundImage = `url("${url}")`; if (isT) el.textContent = ''; running--; next(); };
+        im.onerror = () => { if (tries < 2) setTimeout(() => load(tries + 1), 1500 * (tries + 1)); else { if (isT) el.textContent = '🛰'; running--; next(); } };
         im.src = url; };
       load(0);
     }
