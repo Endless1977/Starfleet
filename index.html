@@ -999,6 +999,14 @@ async function wikiImages(title, kind){
       .map(i => mk(i.thumburl, i.url, i.width, i.height, i.t.replace(/^File:/, '').replace(/\.\w+$/, '').replace(/_/g, ' '), 'wiki'));
   }catch{ return []; }
 }
+async function commonsImages(title){
+  try{
+    const d = await getJSON(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent('"' + title.replace(/:.*$/, m => m.length > 3 ? m : '') + '"')}&gsrlimit=40&prop=imageinfo&iiprop=url|size|mime&iiurlwidth=640&format=json&origin=*`, 168);
+    return Object.values(d.query?.pages || {}).sort((a, b) => a.index - b.index).map(p => p.imageinfo?.[0] && {...p.imageinfo[0], t:p.title})
+      .filter(i => i && /jpeg|png/.test(i.mime) && i.width >= 400)
+      .map(i => mk(i.thumburl, i.url, i.width, i.height, i.t.replace(/^File:/, '').replace(/\.\w+$/, '').replace(/_/g, ' ') + ' (Commons)', 'wiki'));
+  }catch{ return []; }
+}
 async function tmdbImages(title, year, kind){
   if (!SET.tmdb) return null;
   const K = encodeURIComponent(SET.tmdb), t = kind === 'film' ? 'movie' : 'tv';
@@ -1039,8 +1047,9 @@ async function loadMedia(src){
       if (o?.Poster && o.Poster !== 'N/A') G.posters.push(mk(o.Poster, o.Poster.replace(/_SX\d+/, '_SX2000'), 0, 0, 'Poster (OMDb)', 'poster'));
     }
   }
-  const [wk, tm] = await Promise.all([wikiImages(src.name, src.kind), tmdbImages(src.name, src.year, src.kind).catch(() => null)]);
-  G.wiki = wk;
+  const [wk, cm, tm] = await Promise.all([wikiImages(src.name, src.kind), commonsImages(src.name), tmdbImages(src.name, src.year, src.kind).catch(() => null)]);
+  const seenU = new Set(wk.map(i => i.full));
+  G.wiki = [...wk, ...cm.filter(i => !seenU.has(i.full))];
   if (tm){ G.posters.push(...tm.posters); G.walls.push(...tm.walls); G.banners.push(...tm.logos); }
   if (!G.slides.length) G.slides = [...G.walls, ...G.wiki.filter(i => i.w > i.h)];
   return G;
