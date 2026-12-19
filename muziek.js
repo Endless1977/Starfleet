@@ -12,6 +12,7 @@ window.MUSIC_CATS = [
   ['dance', '🎛 Dance, elektronica & trip-hop'],
   ['gabber','🔨 Gabber & happy hardcore'],
   ['icoon', '⭐ Rockiconen'],
+  ['popicoon', '👑 Popiconen'],
   ['nl',    '🇳🇱 Nederpop & Nederlandstalig'],
   ['jazz',  '🎷 Jazz: Miles Davis & kring']
 ];
@@ -36,8 +37,8 @@ window.ARTISTS = [
   {c:'metal', n:'Alice Cooper', w:'Alice Cooper', l:'Detroit', j:'1964–', t:'De uitvinder van shockrock: guillotines, slangen en theater op het podium.', h:['School\'s Out','Poison','No More Mr. Nice Guy','I\'m Eighteen']},
   // ---- pop
   {c:'pop', n:'ABBA', w:'ABBA', l:'Stockholm', j:'1972–1982, 2021–', t:'Agnetha, Björn, Benny en Anni-Frid. Wonnen het Eurovisiesongfestival 1974 met Waterloo en kwamen in 2021 terug met Voyage.', h:['Dancing Queen','Waterloo','Mamma Mia','The Winner Takes It All']},
-  {c:'pop', n:'Michael Jackson', w:'Michael Jackson', l:'Gary, Indiana (VS)', j:'1964–2009', t:'De King of Pop. Thriller (1982) is het best verkochte album aller tijden.', h:['Billie Jean','Thriller','Beat It','Smooth Criminal']},
-  {c:'pop', n:'Madonna', w:'Madonna', l:'Bay City, Michigan (VS)', j:'1982–', t:'De Queen of Pop, die zichzelf steeds opnieuw uitvond.', h:['Like a Prayer','Vogue','Like a Virgin','Frozen']},
+  {c:'popicoon', n:'Michael Jackson', band:['The Jackson 5'], w:'Michael Jackson', l:'Gary, Indiana (VS)', j:'1964–2009', t:'De King of Pop. Thriller (1982) is het best verkochte album aller tijden.', h:['Billie Jean','Thriller','Beat It','Smooth Criminal']},
+  {c:'popicoon', n:'Madonna', w:'Madonna', l:'Bay City, Michigan (VS)', j:'1982–', t:'De Queen of Pop, die zichzelf steeds opnieuw uitvond.', h:['Like a Prayer','Vogue','Like a Virgin','Frozen']},
   {c:'pop', n:'Dido', w:'Dido singer', l:'Londen', j:'1995–', t:'Zachte popliedjes; Thank You werd wereldberoemd als sample in Stan van Eminem.', h:['Thank You','White Flag','Here with Me']},
   {c:'pop', n:'Army of Lovers', w:'Army of Lovers', l:'Stockholm', j:'1987–', t:'Uitbundige Zweedse eurodisco met kostuums vol barok en glitter.', h:['Crucified','Obsession','Israelism']},
   {c:'pop', n:'Kiesza', w:'Kiesza', l:'Calgary (Canada)', j:'2014–', t:'Canadese zangeres en danseres, bekend van de in één shot gefilmde clip van Hideaway.', h:['Hideaway','Giant in My Heart']},
@@ -64,23 +65,59 @@ window.ARTISTS = [
   {c:'gabber', n:'Hixxy', w:'Hixxy', l:'Engeland', j:'1993–', t:'Een van de grondleggers van de Britse happy hardcore.', h:[]},
   // ---- rockiconen (zelf aangevuld)
   {c:'icoon', n:'Elvis Presley', w:'Elvis Presley', l:'Tupelo, Mississippi (VS)', j:'1954–1977', t:'The King of Rock and Roll.', h:['Heartbreak Hotel','Jailhouse Rock','Suspicious Minds','Hound Dog']},
-  {c:'icoon', n:'Jimi Hendrix', w:'Jimi Hendrix', l:'Seattle', j:'1963–1970', t:'De meest invloedrijke elektrische gitarist ooit; legendarisch op Woodstock (1969).', h:['Purple Haze','All Along the Watchtower','Voodoo Child (Slight Return)','Hey Joe']},
+  {c:'icoon', n:'Jimi Hendrix', band:['The Jimi Hendrix Experience'], w:'Jimi Hendrix', l:'Seattle', j:'1963–1970', t:'De meest invloedrijke elektrische gitarist ooit; legendarisch op Woodstock (1969).', h:['Purple Haze','All Along the Watchtower','Voodoo Child (Slight Return)','Hey Joe']},
   {c:'icoon', n:'Bob Dylan', w:'Bob Dylan', l:'Duluth, Minnesota (VS)', j:'1961–', t:'Singer-songwriter die in 2016 de Nobelprijs voor Literatuur kreeg.', h:['Like a Rolling Stone','Blowin\' in the Wind','Knockin\' on Heaven\'s Door']},
-  {c:'icoon', n:'The Who', w:'The Who', l:'Londen', j:'1964–', t:'Pete Townshend sloeg zijn gitaren aan gort; ze maakten de rockopera Tommy.', h:['My Generation','Baba O\'Riley','Won\'t Get Fooled Again','Pinball Wizard']},
-  {c:'icoon', n:'The Doors', w:'The Doors', l:'Los Angeles', j:'1965–1973', t:'Jim Morrison, the Lizard King, en het orgel van Ray Manzarek.', h:['Light My Fire','Riders on the Storm','Break On Through','The End']},
-  {c:'icoon', n:'Led Zeppelin', w:'Led Zeppelin', l:'Londen', j:'1968–1980', t:'Jimmy Page, Robert Plant, John Paul Jones en John Bonham: de blauwdruk van hardrock.', h:['Stairway to Heaven','Whole Lotta Love','Kashmir','Immigrant Song']},
-  {c:'icoon', n:'Black Sabbath', w:'Black Sabbath', l:'Birmingham', j:'1968–2025', t:'De uitvinders van heavy metal, met Ozzy Osbourne en de riffs van Tony Iommi.', h:['Paranoid','Iron Man','War Pigs']},
-  {c:'icoon', n:'Deep Purple', w:'Deep Purple', l:'Hertford', j:'1968–', t:'Hardrockpioniers met het bekendste gitaarriffje ter wereld.', h:['Smoke on the Water','Highway Star','Child in Time']},
-  {c:'icoon', n:'Frank Zappa', w:'Frank Zappa', l:'Baltimore', j:'1955–1993', t:'Componist, gitarist en satiricus: van The Mothers of Invention tot orkestwerk. Ruim zestig albums.', h:['Bobby Brown','Peaches en Regalia','Joe\'s Garage','Muffin Man']},
-  {c:'icoon', n:'Kiss', dz:'KISS', w:'Kiss band', l:'New York', j:'1973–', t:'Make-up, vuurspuwen en Gene Simmons\' tong.', h:['Rock and Roll All Nite','I Was Made for Lovin\' You','Detroit Rock City']},
-  {c:'icoon', n:'AC/DC', w:'AC/DC', l:'Sydney', j:'1973–', t:'Angus Young in schooluniform. Back in Black (1980) is een van de best verkochte albums ooit.', h:['Highway to Hell','Back in Black','Thunderstruck','T.N.T.']},
-  {c:'icoon', n:'Motörhead', w:'Motörhead', l:'Londen', j:'1975–2015', t:'Lemmy Kilmister: luid, snel en compromisloos.', h:['Ace of Spades','Overkill']},
-  {c:'icoon', n:'Sex Pistols', w:'Sex Pistols', l:'Londen', j:'1975–1978', t:'Johnny Rotten en Sid Vicious: de punkexplosie in één album.', h:['Anarchy in the U.K.','God Save the Queen','Pretty Vacant']},
-  {c:'icoon', n:'Iron Maiden', w:'Iron Maiden', l:'Londen', j:'1975–', t:'Galopperende metal met mascotte Eddie.', h:['The Trooper','Run to the Hills','Fear of the Dark']},
-  {c:'icoon', n:'Bruce Springsteen', w:'Bruce Springsteen', l:'New Jersey', j:'1972–', t:'The Boss, met de E Street Band.', h:['Born to Run','Born in the U.S.A.','Dancing in the Dark','Streets of Philadelphia']},
-  {c:'icoon', n:'U2', w:'U2', l:'Dublin', j:'1976–', t:'Bono en The Edge; The Joshua Tree (1987) en Achtung Baby (1991).', h:['With or Without You','One','Sunday Bloody Sunday','Where the Streets Have No Name']},
-  {c:'icoon', n:'Guns N\' Roses', w:'Guns N\' Roses', l:'Los Angeles', j:'1985–', t:'Axl Rose en Slash. Appetite for Destruction (1987) is het best verkochte debuutalbum in de VS.', h:['Sweet Child O\' Mine','Welcome to the Jungle','November Rain','Paradise City']},
-  {c:'icoon', n:'Foo Fighters', w:'Foo Fighters', l:'Seattle', j:'1994–', t:'Dave Grohl na Nirvana.', h:['Everlong','The Pretender','Learn to Fly','Best of You']},
+  {c:'rock', n:'The Who', w:'The Who', l:'Londen', j:'1964–', t:'Pete Townshend sloeg zijn gitaren aan gort; ze maakten de rockopera Tommy.', h:['My Generation','Baba O\'Riley','Won\'t Get Fooled Again','Pinball Wizard']},
+  {c:'rock', n:'The Doors', w:'The Doors', l:'Los Angeles', j:'1965–1973', t:'Jim Morrison, the Lizard King, en het orgel van Ray Manzarek.', h:['Light My Fire','Riders on the Storm','Break On Through','The End']},
+  {c:'metal', n:'Led Zeppelin', w:'Led Zeppelin', l:'Londen', j:'1968–1980', t:'Jimmy Page, Robert Plant, John Paul Jones en John Bonham: de blauwdruk van hardrock.', h:['Stairway to Heaven','Whole Lotta Love','Kashmir','Immigrant Song']},
+  {c:'metal', n:'Black Sabbath', w:'Black Sabbath', l:'Birmingham', j:'1968–2025', t:'De uitvinders van heavy metal, met Ozzy Osbourne en de riffs van Tony Iommi.', h:['Paranoid','Iron Man','War Pigs']},
+  {c:'metal', n:'Deep Purple', w:'Deep Purple', l:'Hertford', j:'1968–', t:'Hardrockpioniers met het bekendste gitaarriffje ter wereld.', h:['Smoke on the Water','Highway Star','Child in Time']},
+  {c:'icoon', n:'Frank Zappa', band:['The Mothers of Invention'], w:'Frank Zappa', l:'Baltimore', j:'1955–1993', t:'Componist, gitarist en satiricus: van The Mothers of Invention tot orkestwerk. Ruim zestig albums.', h:['Bobby Brown','Peaches en Regalia','Joe\'s Garage','Muffin Man']},
+  {c:'metal', n:'Kiss', dz:'KISS', w:'Kiss band', l:'New York', j:'1973–', t:'Make-up, vuurspuwen en Gene Simmons\' tong.', h:['Rock and Roll All Nite','I Was Made for Lovin\' You','Detroit Rock City']},
+  {c:'metal', n:'AC/DC', w:'AC/DC', l:'Sydney', j:'1973–', t:'Angus Young in schooluniform. Back in Black (1980) is een van de best verkochte albums ooit.', h:['Highway to Hell','Back in Black','Thunderstruck','T.N.T.']},
+  {c:'metal', n:'Motörhead', w:'Motörhead', l:'Londen', j:'1975–2015', t:'Lemmy Kilmister: luid, snel en compromisloos.', h:['Ace of Spades','Overkill']},
+  {c:'rock', n:'Sex Pistols', w:'Sex Pistols', l:'Londen', j:'1975–1978', t:'Johnny Rotten en Sid Vicious: de punkexplosie in één album.', h:['Anarchy in the U.K.','God Save the Queen','Pretty Vacant']},
+  {c:'metal', n:'Iron Maiden', w:'Iron Maiden', l:'Londen', j:'1975–', t:'Galopperende metal met mascotte Eddie.', h:['The Trooper','Run to the Hills','Fear of the Dark']},
+  {c:'icoon', n:'Bruce Springsteen', band:['E Street Band'], w:'Bruce Springsteen', l:'New Jersey', j:'1972–', t:'The Boss, met de E Street Band.', h:['Born to Run','Born in the U.S.A.','Dancing in the Dark','Streets of Philadelphia']},
+  {c:'rock', n:'U2', w:'U2', l:'Dublin', j:'1976–', t:'Bono en The Edge; The Joshua Tree (1987) en Achtung Baby (1991).', h:['With or Without You','One','Sunday Bloody Sunday','Where the Streets Have No Name']},
+  {c:'metal', n:'Guns N\' Roses', w:'Guns N\' Roses', l:'Los Angeles', j:'1985–', t:'Axl Rose en Slash. Appetite for Destruction (1987) is het best verkochte debuutalbum in de VS.', h:['Sweet Child O\' Mine','Welcome to the Jungle','November Rain','Paradise City']},
+  {c:'rock', n:'Foo Fighters', w:'Foo Fighters', l:'Seattle', j:'1994–', t:'Dave Grohl na Nirvana.', h:['Everlong','The Pretender','Learn to Fly','Best of You']},
+  // ---- rockiconen: de mensen achter de bands
+  {c:'icoon', n:'Kurt Cobain', dz:'Nirvana', band:['Nirvana'], w:'Kurt Cobain', l:'Aberdeen, Washington (VS)', j:'1967–1994', t:'Zanger, gitarist en songschrijver van Nirvana; de stem van de grunge-generatie. Onvergetelijk in MTV Unplugged in New York (1993).', h:['Smells Like Teen Spirit','Come as You Are','All Apologies','Heart-Shaped Box']},
+  {c:'icoon', n:'Dave Grohl', dz:'Foo Fighters', band:['Nirvana','Foo Fighters'], w:'Dave Grohl', l:'Warren, Ohio (VS)', j:'1969–', t:'Drummer van Nirvana, daarna oprichter en frontman van Foo Fighters.', h:['Everlong','My Hero']},
+  {c:'icoon', n:'Freddie Mercury', band:['Queen'], w:'Freddie Mercury', l:'Zanzibar / Londen', j:'1946–1991', t:'Frontman van Queen, met een stembereik van vier octaven. Schreef Bohemian Rhapsody.', h:['Bohemian Rhapsody','Somebody to Love','Barcelona','Living on My Own']},
+  {c:'icoon', n:'John Lennon', band:['The Beatles'], w:'John Lennon', l:'Liverpool', j:'1940–1980', t:'Medeoprichter van The Beatles en later solo, vaak samen met Yoko Ono.', h:['Imagine','Instant Karma!','Jealous Guy']},
+  {c:'icoon', n:'Paul McCartney', band:['The Beatles'], w:'Paul McCartney', l:'Liverpool', j:'1957–', t:'Bassist en songschrijver van The Beatles, daarna Wings en solo.', h:['Yesterday','Live and Let Die','Band on the Run']},
+  {c:'icoon', n:'Mick Jagger', band:['The Rolling Stones'], w:'Mick Jagger', l:'Dartford', j:'1962–', t:'De zanger en het gezicht van The Rolling Stones.', h:['Satisfaction','Sympathy for the Devil']},
+  {c:'icoon', n:'Keith Richards', band:['The Rolling Stones'], w:'Keith Richards', l:'Dartford', j:'1962–', t:'Gitarist van The Rolling Stones en bedenker van de riff van Satisfaction.', h:['Satisfaction','Happy']},
+  {c:'icoon', n:'Jim Morrison', dz:'The Doors', band:['The Doors'], w:'Jim Morrison', l:'Melbourne, Florida (VS)', j:'1943–1971', t:'"The Lizard King", zanger en dichter van The Doors. Begraven op Père-Lachaise in Parijs.', h:['Light My Fire','Riders on the Storm','The End']},
+  {c:'icoon', n:'Pete Townshend', band:['The Who'], w:'Pete Townshend', l:'Londen', j:'1964–', t:'Gitarist en songschrijver van The Who, met zijn windmolenslag; schreef de rockopera Tommy.', h:['My Generation','Pinball Wizard','Let My Love Open the Door']},
+  {c:'icoon', n:'Jimmy Page', dz:'Led Zeppelin', band:['Led Zeppelin'], w:'Jimmy Page', l:'Heston (Londen)', j:'1957–', t:'Gitarist bij The Yardbirds en daarna oprichter van Led Zeppelin.', h:['Stairway to Heaven','Whole Lotta Love']},
+  {c:'icoon', n:'Robert Plant', band:['Led Zeppelin'], w:'Robert Plant', l:'West Bromwich', j:'1968–', t:'Zanger van Led Zeppelin, daarna solo en met Alison Krauss (Raising Sand, 2007).', h:['Big Log','Rock and Roll (met Led Zeppelin)']},
+  {c:'icoon', n:'Ozzy Osbourne', band:['Black Sabbath'], w:'Ozzy Osbourne', l:'Birmingham', j:'1968–2025', t:'"The Prince of Darkness", zanger van Black Sabbath en solo.', h:['Crazy Train','Mr. Crowley','Paranoid (met Black Sabbath)']},
+  {c:'icoon', n:'Ritchie Blackmore', dz:'Rainbow', band:['Deep Purple','Rainbow'], w:'Ritchie Blackmore', l:'Weston-super-Mare', j:'1960–', t:'Gitarist van Deep Purple (de riff van Smoke on the Water) en oprichter van Rainbow.', h:['Smoke on the Water','Since You Been Gone (Rainbow)']},
+  {c:'icoon', n:'Gene Simmons', dz:'KISS', band:['Kiss'], w:'Gene Simmons', l:'Haifa / New York', j:'1973–', t:'Bassist en "The Demon" van Kiss, met vuurspuwen en die tong.', h:['Rock and Roll All Nite','God of Thunder']},
+  {c:'icoon', n:'Angus Young', dz:'AC/DC', band:['AC/DC'], w:'Angus Young', l:'Glasgow / Sydney', j:'1973–', t:'Leadgitarist van AC/DC, in schooluniform en met zijn duckwalk.', h:['Highway to Hell','Thunderstruck']},
+  {c:'icoon', n:'Bon Scott', dz:'AC/DC', band:['AC/DC'], w:'Bon Scott', l:'Forfar / Perth', j:'1946–1980', t:'Zanger van AC/DC tot zijn dood in 1980, met Highway to Hell als laatste album.', h:['Highway to Hell','It\'s a Long Way to the Top']},
+  {c:'icoon', n:'Lemmy Kilmister', dz:'Motörhead', band:['Hawkwind','Motörhead'], w:'Lemmy', l:'Stoke-on-Trent', j:'1945–2015', t:'Bassist en zanger, eerst bij Hawkwind en daarna oprichter van Motörhead.', h:['Ace of Spades','Overkill']},
+  {c:'icoon', n:'Johnny Rotten', dz:'Sex Pistols', band:['Sex Pistols','Public Image Ltd'], w:'John Lydon', l:'Londen', j:'1975–', t:'John Lydon: zanger van de Sex Pistols, daarna Public Image Ltd.', h:['Anarchy in the U.K.','God Save the Queen']},
+  {c:'icoon', n:'Bruce Dickinson', band:['Iron Maiden'], w:'Bruce Dickinson', l:'Worksop', j:'1979–', t:'De luchtsirene van Iron Maiden; vloog als piloot zelf de tourvliegtuigen van de band.', h:['The Trooper (met Iron Maiden)','Tears of the Dragon']},
+  {c:'icoon', n:'Bono', dz:'U2', band:['U2'], w:'Bono', l:'Dublin', j:'1976–', t:'Paul Hewson, zanger van U2.', h:['With or Without You','One']},
+  {c:'icoon', n:'Axl Rose', dz:'Guns N\' Roses', band:['Guns N\' Roses'], w:'Axl Rose', l:'Lafayette, Indiana (VS)', j:'1985–', t:'Zanger van Guns N\' Roses; viel in 2016 in als zanger van AC/DC.', h:['Sweet Child O\' Mine','November Rain']},
+  {c:'icoon', n:'Slash', band:['Guns N\' Roses','Velvet Revolver'], w:'Slash musician', l:'Londen / Los Angeles', j:'1985–', t:'Saul Hudson, gitarist met hoge hoed van Guns N\' Roses en Velvet Revolver.', h:['Sweet Child O\' Mine','Anastasia']},
+  // ---- popiconen
+  {c:'popicoon', n:'Prince', band:['The Revolution'], w:'Prince musician', l:'Minneapolis', j:'1975–2016', t:'Multi-instrumentalist en showman; Purple Rain (1984) maakte hij met The Revolution.', h:['Purple Rain','When Doves Cry','Kiss','1999']},
+  {c:'popicoon', n:'Whitney Houston', w:'Whitney Houston', l:'Newark, New Jersey (VS)', j:'1977–2012', t:'"The Voice": een van de best verkopende zangeressen ooit.', h:['I Will Always Love You','I Wanna Dance with Somebody','Greatest Love of All']},
+  {c:'popicoon', n:'George Michael', band:['Wham!'], w:'George Michael', l:'Londen', j:'1981–2016', t:'Eerst met Andrew Ridgeley in Wham!, daarna solo met Faith (1987).', h:['Careless Whisper','Faith','Freedom! \'90','Last Christmas (Wham!)']},
+  {c:'popicoon', n:'Tina Turner', band:['Ike & Tina Turner'], w:'Tina Turner', l:'Nutbush, Tennessee (VS)', j:'1958–2023', t:'De Queen of Rock \'n\' Roll; maakte in de jaren tachtig een grote solocomeback.', h:['What\'s Love Got to Do with It','The Best','Proud Mary','Private Dancer']},
+  {c:'popicoon', n:'Elton John', w:'Elton John', l:'Pinner (Londen)', j:'1962–', t:'Pianist en showman, met teksten van Bernie Taupin.', h:['Your Song','Rocket Man','I\'m Still Standing','Candle in the Wind']},
+  {c:'popicoon', n:'Cher', band:['Sonny & Cher'], w:'Cher', l:'El Centro, Californië (VS)', j:'1963–', t:'Begon met Sonny & Cher. Believe (1998) maakte de autotune beroemd.', h:['Believe','If I Could Turn Back Time','I Got You Babe (Sonny & Cher)']},
+  {c:'popicoon', n:'Kylie Minogue', w:'Kylie Minogue', l:'Melbourne', j:'1987–', t:'Van de soap Neighbours naar de Australische popkoningin.', h:['Can\'t Get You Out of My Head','The Loco-Motion','Spinning Around']},
+  {c:'popicoon', n:'Janet Jackson', band:['The Jacksons'], w:'Janet Jackson', l:'Gary, Indiana (VS)', j:'1982–', t:'Jongste van de familie Jackson; Rhythm Nation 1814 (1989).', h:['Rhythm Nation','That\'s the Way Love Goes','Together Again']},
+  {c:'popicoon', n:'Stevie Wonder', w:'Stevie Wonder', l:'Saginaw, Michigan (VS)', j:'1961–', t:'Motown-wonderkind en multi-instrumentalist; Songs in the Key of Life (1976).', h:['Superstition','Sir Duke','I Just Called to Say I Love You']},
+  {c:'popicoon', n:'Cyndi Lauper', w:'Cyndi Lauper', l:'New York', j:'1977–', t:'Kleurrijk jaren-tachtigicoon.', h:['Girls Just Want to Have Fun','Time After Time','True Colors']},
+  {c:'popicoon', n:'Boy George', dz:'Culture Club', band:['Culture Club'], w:'Boy George', l:'Bexley (Londen)', j:'1981–', t:'Zanger van Culture Club en icoon van de New Romantics.', h:['Karma Chameleon','Do You Really Want to Hurt Me']},
+  {c:'popicoon', n:'Annie Lennox', band:['Eurythmics'], w:'Annie Lennox', l:'Aberdeen', j:'1977–', t:'Met Dave Stewart vormde ze Eurythmics; daarna solo.', h:['Sweet Dreams (Eurythmics)','Why','No More I Love You\'s']},
   // ---- Nederland
   {c:'nl', n:'Focus', w:'Focus band', l:'Amsterdam', j:'1969–', t:'Progrock van Thijs van Leer (fluit, orgel, jodelen) en gitarist Jan Akkerman. Wereldhit met Hocus Pocus.', h:['Hocus Pocus','Sylvia','House of the King']},
   {c:'nl', n:'Jan Akkerman', w:'Jan Akkerman', l:'Amsterdam', j:'1960–', t:'Gitarist van Brainbox en Focus, daarna solo in rock, jazz en klassiek. Lezers van Melody Maker kozen hem in 1973 tot beste gitarist ter wereld.', h:['Hocus Pocus (met Focus)','Sylvia (met Focus)']},
@@ -127,7 +164,7 @@ function jsonp(url, ttlH = 168){
 const DZ = 'https://api.deezer.com';
 const norm = s => String(s).toLowerCase().replace(/^the\s+/, '').replace(/[^a-z0-9]/g, '');
 async function dzArtist(a){
-  const key = 'dzid:' + a.n, c = LS.get(key, null);
+  const key = 'dzid:' + (a.dz || a.n), c = LS.get(key, null);
   if (c) return c;
   const r = await jsonp(`${DZ}/search/artist?q=${encodeURIComponent(a.dz || a.n)}&limit=10`);
   const list = (r && r.data) || [];
@@ -157,7 +194,7 @@ function openMusic(sub, push){
   const list = sub === 'alle' ? ARTISTS : ARTISTS.filter(a => a.c === sub);
   const catName = k => (MUSIC_CATS.find(c => c[0] === k) || [, ''])[1];
   const card = a => `<div class="mzc" data-a="${ARTISTS.indexOf(a)}" style="--mc:${mzColor(a.c)}"><div class="mzi">${esc(mono(a.n))}</div>
-    <div><b>${esc(a.n)}</b><small>${esc([a.l, a.j].filter(Boolean).join(' · '))}</small></div></div>`;
+    <div><b>${esc(a.n)}</b><small>${a.band ? '🎸 ' + esc(a.band.join(', ')) + (a.j ? ' · ' + esc(a.j) : '') : esc([a.l, a.j].filter(Boolean).join(' · '))}</small></div></div>`;
   const groups = sub === 'alle' ? MUSIC_CATS.map(([k, l]) => [l, ARTISTS.filter(a => a.c === k)]) : [[catName(sub), list]];
   $('#left').innerHTML = `<div class="panel"><h2 style="color:var(--acc);font-size:26px">🎵 Muziek</h2>
     <p class="summary">${ARTISTS.length} artiesten en bands. Klik op een naam voor de biografie, de bekendste nummers met een fragment van 30 seconden, en de albums.</p>
@@ -182,7 +219,7 @@ function openMusic(sub, push){
   setBackground([]);
 }
 const mono = n => n.replace(/^the\s+/i, '').split(/[\s&-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-const mzColor = c => ({rock:'#ff9c00', metal:'#ff4d4d', pop:'#ff6fb5', dance:'#00e5ff', gabber:'#5dff9b', icoon:'#ffcc66', nl:'#ff8c1a', jazz:'#c9a0ff'})[c] || '#8ec5ff';
+const mzColor = c => ({rock:'#ff9c00', metal:'#ff4d4d', pop:'#ff6fb5', dance:'#00e5ff', gabber:'#5dff9b', icoon:'#ffcc66', popicoon:'#ff9cf0', nl:'#ff8c1a', jazz:'#c9a0ff'})[c] || '#8ec5ff';
 
 async function showArtist(a){
   const tok = Symbol(); showArtist.t = tok;
@@ -190,6 +227,9 @@ async function showArtist(a){
   const q = encodeURIComponent(a.n);
   $('#right').innerHTML = `<div class="panel det"><h2 style="color:${mzColor(a.c)}">${esc(a.n)}</h2>
     ${a.l ? `<div class="chips"><span class="chip">📍 ${esc(a.l)}</span>${a.j ? `<span class="chip">📅 ${esc(a.j)}</span>` : ''}<span class="chip">${esc((MUSIC_CATS.find(c => c[0] === a.c) || [, ''])[1])}</span></div>` : ''}
+    ${a.band ? `<h4>Band${a.band.length > 1 ? 's' : ''}</h4><div class="chips">${a.band.map(b => { const x = ARTISTS.find(y => y.n === b);
+      return x ? `<button class="btn" data-band="${ARTISTS.indexOf(x)}">🎸 ${esc(b)} →</button>` : `<a class="chip link" target="_blank" rel="noopener" href="https://nl.wikipedia.org/w/index.php?search=${encodeURIComponent(b)}">🎸 ${esc(b)} ↗</a>`; }).join('')}</div>` : ''}
+    ${a.dz && a.band ? `<p class="muted" style="font-size:12px">De nummers hieronder zijn van ${esc(a.dz)}.</p>` : ''}
     ${a.t ? `<p class="summary">${esc(a.t)}</p>` : ''}
     ${a.h && a.h.length ? `<h4>Bekendste nummers</h4><div class="chips">${a.h.map(h => `<span class="chip">♪ ${esc(h)}</span>`).join('')}</div>` : ''}
     <div class="chips" style="margin:10px 0">
@@ -201,6 +241,7 @@ async function showArtist(a){
     <div id="mzBio"><p class="muted">Biografie laden…</p></div>
     <h4>Top-nummers <small class="muted">(fragment van 30 s)</small></h4><div id="mzTop"><p class="muted">Laden…</p></div>
     <h4>Albums</h4><div id="mzAlb"><p class="muted">Laden…</p></div></div>`;
+  $('#right').querySelectorAll('[data-band]').forEach(b => b.onclick = () => showArtist(ARTISTS[+b.dataset.band]));
   wikiBio(a).then(b => { if (showArtist.t !== tok) return;
     $('#mzBio').innerHTML = b ? `<h4>Biografie <small class="muted">(Wikipedia ${b.lang.toUpperCase()})</small></h4><p class="summary">${esc(b.text)}</p>
       <p><a target="_blank" rel="noopener" href="https://${b.lang}.wikipedia.org/wiki/${encodeURIComponent(b.title.replace(/ /g, '_'))}">${esc(b.title)} op Wikipedia ↗</a></p>` : ''; });
