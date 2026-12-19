@@ -134,6 +134,10 @@ function renderCollection(k){
     $('#fcList').querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); li.classList.add('sel');
     $('#right').innerHTML = '<div class="panel"><span class="loading">FILM WORDT OPGEZOCHT…</span></div>';
     const it = await resolveFilm(li.dataset.t, +li.dataset.y);
+    if (!it.overview){ try{
+      const d = await getJSON(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(it.title + ' ' + it.year + ' film')}&gsrlimit=1&prop=extracts&exintro=1&explaintext=1&exsentences=4&format=json&origin=*`, 24 * 30);
+      const p = d.query && Object.values(d.query.pages)[0]; if (p && p.extract) it.overview = p.extract + ' (Wikipedia)';
+    }catch{} }
     showItem(it);
   });
   $('#fcAll').onclick = async () => {
