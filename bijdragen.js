@@ -158,7 +158,7 @@ function openAdd(o){
   const secInfo = () => { const v = $('#adSec').value.trim(); $('#adSecInfo').textContent = !v ? '' : secOptions(A.kind).some(s => nrm(s) === nrm(v)) ? '✓ bestaande sectie' : '✨ nieuwe sectie wordt aangemaakt'; };
   const run = async () => {
     const q = $('#adQ').value.trim(); if (!q) return;
-    $('#adRes').innerHTML = '<span class="loading">ZOEKEN…</span>'; A.sel = null; $('#adAdd').disabled = true;
+    $('#adRes').innerHTML = '<span class="loading">ZOEKEN…</span>'; $('#adMsg').textContent = ''; A.sel = null; $('#adAdd').disabled = true;
     try{ A.res = await searchFor(A.kind, q); }catch{ A.res = []; }
     $('#adRes').innerHTML = A.res.length ? A.res.map((x, i) => { const dup = exists({kind:A.kind, key:x.key, d:x.d});
       return `<div class="adi ${dup ? 'dup' : ''}" data-i="${i}">${x.poster ? `<img src="${esc(x.poster)}" alt="">` : `<span class="mzi" style="--mc:var(--acc)">${esc(mono(x.title))}</span>`}
