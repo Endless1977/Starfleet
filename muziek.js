@@ -44,7 +44,7 @@ window.ARTISTS = [
   // ---- dance & elektronica
   {c:'dance', n:'The Prodigy', w:'The Prodigy', l:'Braintree, Essex', j:'1990–', t:'Big beat en rave met Liam Howlett, Maxim en de onvergetelijke Keith Flint († 2019).', h:['Firestarter','Breathe','Out of Space','Smack My Bitch Up']},
   {c:'dance', n:'Aphex Twin', w:'Aphex Twin', l:'Cornwall', j:'1985–', t:'Richard D. James: experimentele elektronica, van ambient tot drill \'n\' bass.', h:['Windowlicker','Come to Daddy','Avril 14th','Xtal']},
-  {c:'dance', n:'Red Jerry', w:'Hooj Choons', l:'Londen', j:'1990–', t:'Britse house-dj en producer, medeoprichter van het dancelabel Hooj Choons.', h:[]},
+  {c:'dance', n:'Red Jerry', w:'Hooj Choons', l:'Londen (Camden/Kentish Town)', j:'1990–', t:'Jeremy Dickens (VK, 1967): dj, producer en remixer. Richtte in 1991 met Phil Howells het dance- en trancelabel Hooj Choons op, dat tot 2002 meer dan 150 releases uitbracht. Ook bekend als Jag Limbo, Red Sun, RJ Project en The Quiet Man.', h:['\'Deeper\' Euphoria (mix, 1999)','Elements (2000)','Deep & Chilled Euphoria (2001)','Wizards of the Sonic (met Westbam, 1998)']},
   {c:'dance', n:'2 Brothers on the 4th Floor', w:'2 Brothers on the 4th Floor', l:'Nederland', j:'1990–', t:'Nederlandse eurodance van de broers Martin en Bobby Boer, met de stem van Des\'Ray en rapper D-Rock.', h:['Never Alone','Dreams (Will Come Alive)','Fly (Through the Starry Night)']},
   {c:'dance', n:'Massive Attack', w:'Massive Attack', l:'Bristol', j:'1988–', t:'De uitvinders van trip-hop. Blue Lines (1991) en Mezzanine (1998).', h:['Unfinished Sympathy','Teardrop','Angel','Protection']},
   {c:'dance', n:'Björk', w:'Björk', l:'Reykjavík', j:'1977–', t:'IJslandse eigenheimer, eerst bij The Sugarcubes en daarna solo met Debut, Post en Homogenic.', h:['Army of Me','It\'s Oh So Quiet','Hyperballad','Human Behaviour']},
@@ -85,9 +85,9 @@ window.ARTISTS = [
   {c:'nl', n:'Focus', w:'Focus band', l:'Amsterdam', j:'1969–', t:'Progrock van Thijs van Leer (fluit, orgel, jodelen) en gitarist Jan Akkerman. Wereldhit met Hocus Pocus.', h:['Hocus Pocus','Sylvia','House of the King']},
   {c:'nl', n:'Jan Akkerman', w:'Jan Akkerman', l:'Amsterdam', j:'1960–', t:'Gitarist van Brainbox en Focus, daarna solo in rock, jazz en klassiek. Lezers van Melody Maker kozen hem in 1973 tot beste gitarist ter wereld.', h:['Hocus Pocus (met Focus)','Sylvia (met Focus)']},
   {c:'nl', n:'Earth & Fire', dz:'Earth And Fire', w:'Earth and Fire', l:'Den Haag', j:'1968–', t:'Symfonische rock en pop met zangeres Jerney Kaagman.', h:['Weekend','Memories','Seasons','Storm and Thunder']},
-  {c:'nl', n:'De Raggende Manne', w:'De Raggende Manne', l:'Amsterdam', j:'jaren 80–', t:'Amsterdamse hardrockband met cabareteske Nederlandstalige teksten.', h:[]},
-  {c:'nl', n:'Joost Belinfante', w:'Joost Belinfante', l:'Amsterdam', j:'jaren 60–', t:'Amsterdamse zanger, gitarist en radio- en tv-maker.', h:[]},
-  {c:'nl', n:'Corry en de Rekels', w:'Corry en de Rekels', l:'Nederland', j:'jaren 60–', t:'Nederlandstalige band rond zangeres Corry Konings.', h:['Huilen is voor jou te laat']},
+  {c:'nl', n:'De Raggende Manne', w:'De Raggende Manne', l:'Nederland', j:'1988–', t:'Ontstaan in 1988 uit een spontane jamsessie van Bob Fosko, Thijs de Melker, Anthony Del Monte Lyon en Walter Langdon. De VPRO zond de opnamen uit, en zo begon de band.', h:[]},
+  {c:'nl', n:'Joost Belinfante', w:'Joost Belinfante', l:'Nederland', j:'', t:'Multi-instrumentalist: trombone, viool, mondharmonica, neusfluit, gitaar, drums en percussie.', h:[]},
+  {c:'nl', n:'Corrie en de Grote Brokken', w:'Corrie van Binsbergen', l:'Nederland', j:'1996–', t:'Project van gitarist en componist Corrie van Binsbergen, met twaalf musici uit de Nederlandse pop en jazz.', h:[]},
   {c:'nl', n:'Herman Brood', dz:'Herman Brood & His Wild Romance', w:'Herman Brood', l:'Zwolle', j:'1964–2001', t:'Rock-\'n-rolljunkie, pianist en schilder, met His Wild Romance.', h:['Saturday Night','Never Be Clever','Rock & Roll Junkie']},
   {c:'nl', n:'Shocking Blue', w:'Shocking Blue', l:'Den Haag', j:'1967–1974', t:'Met zangeres Mariska Veres. Venus werd in 1970 een nummer 1-hit in Amerika.', h:['Venus','Never Marry a Railroad Man']},
   {c:'nl', n:'Doe Maar', w:'Doe Maar band', l:'Nederland', j:'1978–1984 (en reünies)', t:'Ska en reggae in het Nederlands, met Henny Vrienten en Ernst Jansz: de Doe Maar-gekte van de vroege jaren tachtig.', h:['Is dit alles','De bom','Smoorverliefd','Pa']},
@@ -157,7 +157,7 @@ function openMusic(sub, push){
   const list = sub === 'alle' ? ARTISTS : ARTISTS.filter(a => a.c === sub);
   const catName = k => (MUSIC_CATS.find(c => c[0] === k) || [, ''])[1];
   const card = a => `<div class="mzc" data-a="${ARTISTS.indexOf(a)}" style="--mc:${mzColor(a.c)}"><div class="mzi">${esc(mono(a.n))}</div>
-    <div><b>${esc(a.n)}</b><small>${esc(a.l)} · ${esc(a.j)}</small></div></div>`;
+    <div><b>${esc(a.n)}</b><small>${esc([a.l, a.j].filter(Boolean).join(' · '))}</small></div></div>`;
   const groups = sub === 'alle' ? MUSIC_CATS.map(([k, l]) => [l, ARTISTS.filter(a => a.c === k)]) : [[catName(sub), list]];
   $('#left').innerHTML = `<div class="panel"><h2 style="color:var(--acc);font-size:26px">🎵 Muziek</h2>
     <p class="summary">${ARTISTS.length} artiesten en bands. Klik op een naam voor de biografie, de bekendste nummers met een fragment van 30 seconden, en de albums.</p>
@@ -189,7 +189,7 @@ async function showArtist(a){
   stopPreview();
   const q = encodeURIComponent(a.n);
   $('#right').innerHTML = `<div class="panel det"><h2 style="color:${mzColor(a.c)}">${esc(a.n)}</h2>
-    ${a.l ? `<div class="chips"><span class="chip">📍 ${esc(a.l)}</span><span class="chip">📅 ${esc(a.j)}</span><span class="chip">${esc((MUSIC_CATS.find(c => c[0] === a.c) || [, ''])[1])}</span></div>` : ''}
+    ${a.l ? `<div class="chips"><span class="chip">📍 ${esc(a.l)}</span>${a.j ? `<span class="chip">📅 ${esc(a.j)}</span>` : ''}<span class="chip">${esc((MUSIC_CATS.find(c => c[0] === a.c) || [, ''])[1])}</span></div>` : ''}
     ${a.t ? `<p class="summary">${esc(a.t)}</p>` : ''}
     ${a.h && a.h.length ? `<h4>Bekendste nummers</h4><div class="chips">${a.h.map(h => `<span class="chip">♪ ${esc(h)}</span>`).join('')}</div>` : ''}
     <div class="chips" style="margin:10px 0">
