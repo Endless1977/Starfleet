@@ -168,6 +168,17 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 10px var(--acc)}
 .fcc b{display:block;font-family:Antonio;font-size:18px;letter-spacing:.04em;color:var(--mc)}.fcc small{display:block;color:var(--dim);font-size:12px}
 .fcbar{display:block;height:5px;border-radius:3px;background:#ffffff14;margin:6px 0 3px;overflow:hidden}.fcbar i{display:block;height:100%;background:var(--mc)}
 .order li.sel{outline:1px solid var(--acc);border-radius:8px}
+#addBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px 0 172px}
+#addBar input{flex:1;min-width:220px;max-width:520px}
+#addBar .muted{font-size:12px}
+#addOv{position:fixed;inset:0;background:#000b;z-index:60;display:none;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto}
+#addOv.on{display:flex}
+.addbox{width:min(760px,100%);border-radius:18px}
+.adres{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:8px;max-height:46vh;overflow:auto}
+.adi{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;background:var(--panel2);border:1px solid #ffffff14;border-radius:10px;padding:5px;cursor:pointer}
+.adi img{width:44px;height:60px;object-fit:cover;border-radius:4px}.adi .mzi{width:44px;height:44px;font-size:15px}
+.adi small{display:block;color:var(--dim);font-size:12px}.adi.sel{border-color:var(--acc);box-shadow:0 0 12px var(--acc)}.adi.dup{opacity:.55}
+.dupmsg{color:#ffcc33;font-size:16px;animation:blink 1s 3}
 .spacemap{width:100%;max-width:820px;display:block;margin:0 auto;background:radial-gradient(circle at center,#0d1430 0,#04050c 75%);border-radius:50%;box-shadow:0 0 40px #00e5ff22 inset}
 .mapl{font-family:Antonio,sans-serif;font-size:20px;letter-spacing:.04em;paint-order:stroke;stroke:#04050c;stroke-width:3px}
 .mapl.dim{fill:#8d93b8}
@@ -228,7 +239,7 @@ footer{padding:6px 14px 14px 172px;color:var(--dim);font-size:12px}
 @media (max-width:900px){
   header{grid-template-columns:70px 1fr}.badge{display:none}
   .hbar h1{font-size:24px}
-  nav.cat,nav.main,nav.sub,footer{padding-left:14px}
+  nav.cat,nav.main,nav.sub,#addBar,footer{padding-left:14px}
   main{grid-template-columns:1fr}#right{position:static;max-height:none}
   .bgl img{max-width:30vw;height:60vh}
 }
@@ -2036,7 +2047,8 @@ $('#lbClose').onclick = lbClose; $('#lbPrev').onclick = () => lbStep(-1); $('#lb
 $('#lbPlay').onclick = () => lbPlay(!LB.t); $('#lbDl').onclick = () => downloadOne(LB.list[LB.i]);
 $('#lb').onclick = e => { if (e.target.id === 'lb') lbClose(); };
 stardate(); setInterval(stardate, 60000);
-fromHash(false);
+addEventListener('DOMContentLoaded', () => { if (typeof CB === 'undefined') fromHash(false); });
 </script>
+<script src="bijdragen.js"></script>
 </body>
 </html>
